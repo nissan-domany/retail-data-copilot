@@ -1,0 +1,22 @@
+[project]
+name = "retail-data-copilot"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "nissan-domany", email = "366445584+nissan-domany@users.noreply.github.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "pandas>=3.1.2",
+    "psycopg[binary]>=3.3.10",
+    "pyarrow>=26.0.1",
+    "python-dotenv>=1.2.4",
+]
+
+[project.scripts]
+retail-data-copilot = "retail_data_copilot:main"
+
+[build-system]
+requires = ["uv_build>=0.13.13,<0.14.0"]
+build-backend = "uv_build"
