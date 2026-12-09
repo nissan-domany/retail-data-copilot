@@ -1,0 +1,18 @@
+services:
+  db:
+    image: pgvector/pgvector:0.8.7-pg18-trixie   # Postgres 18 with pgvector included
+    environment:
+      POSTGRES_USER: copilot
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}    # read from .env
+      POSTGRES_DB: copilot
+    ports:
+      - "127.0.0.1:5432:5432"                    # reachable only from your PC
+    volumes:
+      - pgdata:/var/lib/postgresql               # keeps data when the container is replaced
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U copilot -d copilot"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  pgdata:
