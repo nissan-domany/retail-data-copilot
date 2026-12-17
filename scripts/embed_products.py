@@ -1,4 +1,5 @@
 import os
+import time
 
 import httpx
 import psycopg
@@ -16,10 +17,12 @@ def fmt(v, unit="g"):
 
 
 def make_card(r):
-    code, name, brands, cats, ingredients, nutri, nova, kcal, sugar, protein, fat, sat, salt, fiber, carbs = r
-    cats = ", ".join(c.removeprefix("en:").replace("-", " ") for c in (cats or [])[:8])
+    (code, name, brands, cats, labels, ingredients, nutri, nova, vegan, vegetarian,
+     kcal, sugar, protein, fat, sat, salt, fiber, carbs) = r
+    clean = lambda tags, n: ", ".join(t.removeprefix("en:").replace("-", " ") for t in (tags or [])[:n])
     return (
-        f"Product: {name}. Brand: {brands or 'unknown'}. Categories: {cats or 'unknown'}. "
+        f"Product: {name}. Brand: {brands or 'unknown'}. Categories: {clean(cats, 8) or 'unknown'}. "
+        f"Labels: {clean(labels, 8) or 'none'}. Vegan: {vegan}. Vegetarian: {vegetarian}. "
         f"Ingredients: {(ingredients or '')[:500]}. "
         f"Nutrition per 100g: energy {fmt(kcal, 'kcal')}, sugars {fmt(sugar)}, protein {fmt(protein)}, "
         f"fat {fmt(fat)}, saturated fat {fmt(sat)}, salt {fmt(salt)}, fiber {fmt(fiber)}, "
@@ -29,15 +32,13 @@ def make_card(r):
 
 with psycopg.connect(host="localhost", port=5432, dbname="copilot", user="copilot",
                      password=os.environ["POSTGRES_PASSWORD"]) as conn:
-    conn.execute("ALTER TABLE products ADD COLUMN IF NOT EXISTS card text, "
-                 "ADD COLUMN IF NOT EXISTS embedding vector(1024)")
-    conn.commit()
     rows = conn.execute(
-        "SELECT code, name, brands, categories, ingredients, nutriscore_grade, nova_group, "
-        "energy_kcal, sugars_g, protein_g, fat_g, sat_fat_g, salt_g, fiber_g, carbs_g "
-        "FROM products WHERE embedding IS NULL").fetchall()
+        "SELECT code, name, brands, categories, labels, ingredients, nutriscore_grade, nova_group, "
+        "vegan_status, vegetarian_status, energy_kcal, sugars_g, protein_g, fat_g, sat_fat_g, "
+        "salt_g, fiber_g, carbs_g FROM products WHERE embedding IS NULL").fetchall()
     print("to embed:", len(rows))
 
+    start = time.time()
     for i in range(0, len(rows), BATCH):
         chunk = rows[i:i + BATCH]
         cards = [make_card(r) for r in chunk]
@@ -47,4 +48,6 @@ with psycopg.connect(host="localhost", port=5432, dbname="copilot", user="copilo
             conn.execute("UPDATE products SET card = %s, embedding = %s::vector WHERE code = %s",
                          (card, str(vec), r[0]))
         conn.commit()
-        print(f"{i + len(chunk)} / {len(rows)}")
+        done = i + len(chunk)
+        rate = done / (time.time() - start)
+        print(f"{done} / {len(rows)}  ({rate:.1f} products/s, ~{(len(rows) - done) / rate / 60:.0f} min left)")
