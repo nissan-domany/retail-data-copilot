@@ -1,7 +1,7 @@
 # Decisions
 
 ## Postgres + pgvector, not a dedicated vector database
-One system holds both tables and vectors, so semantic search and SQL filters run in a single query, with no syncing and one database to operate. At ~50K products exact search is fast. At tens of millions I would add an HNSW index and measure first, and move to a dedicated vector database only if needed.
+One system holds both tables and vectors, so semantic search and SQL filters run in a single query, with no syncing and one database to operate. At ~10K products exact search is fast. At tens of millions I would add an HNSW index and measure first, and move to a dedicated vector database only if needed.
 
 ## Local embeddings: bge-m3 via Ollama
 Private, free, multilingual, and avoids re-embedding when I run fully on-prem later. Costs: slow on a CPU and possibly lower quality than top cloud models. I would use a cloud service for large-scale embedding or higher quality.
@@ -9,12 +9,12 @@ Private, free, multilingual, and avoids re-embedding when I run fully on-prem la
 ## US products, English text
 Matches the US Instacart data and Open Food Facts has thin Hebrew coverage. Sugar data is required so numeric questions can be verified.
 
-## Known baseline problems (measured in week 2)
-- Vector search ignores numeric constraints ("low sugar"): fix with SQL filters.
-- Vegan/label data not loaded: add label columns and an is_vegan flag.
-- Duplicate products under different barcodes: deduplicate on normalized name, brand and nutrition.
-- Biased sample (first 5,000 rows): sample randomly over the filtered dataset.
-- Impossible values (e.g. 131 g sugar per 100 g): add range validation at load time.
+## Baseline problems found in week 1, and their status
+- Vector search ignores numeric constraints ("low sugar"): still open; week 2 tests SQL filters extracted from the question.
+- Vegan/label data not loaded: fixed (label arrays plus a four-value vegan status).
+- Duplicate products under different barcodes: fixed with a dedup key (see Deduplication).
+- Biased sample (first 5,000 rows): fixed with a seeded random sample.
+- Impossible values (e.g. 131 g sugar per 100 g): fixed with range validation at load time.
 
 ## Lessons
 - The model trusts its context: bad data becomes confident wrong answers.
@@ -25,10 +25,11 @@ Matches the US Instacart data and Open Food Facts has thin Hebrew coverage. Suga
 Nutrition values per 100 g must be in range (0-100, energy up to 900 kcal) and consistent (sugars not above carbohydrates, saturated fat not above fat, fat + protein + carbohydrates not above 105). Reason: ~6% of products had impossible values, and the model repeats bad data with confidence.
 
 ## Deduplication
-Key: normalized name + brand + rounded sugars, protein and fat. Reason: the same product appears under different barcodes and would fill several top-5 slots and distort recall@k. Limitation: the key is approximate.
+Key: normalized name + brand + package size + rounded sugars, protein and fat. Reason: the same product appears under different barcodes and would fill several top-5 slots. Package size was added to the key after I wrote golden-set questions about Diet Coke volumes: the first key collapsed the 2 L and 20 oz bottles into one product. Limitations: the key is approximate (near-duplicates such as "Original Baked Snack Crackers" under slightly different names survive), and only 21% of US products have a numeric size, parsed by my own parser from the raw `quantity` text because the numeric field is noisy. The units "ONZ" (Spanish ounces) are not parsed.
 
 ## Sampling
 Random sample (fixed seed) over the whole cleaned set, not the first rows of the file, which were dominated by a few brands. 10K products because embedding on a CPU runs at ~1.15 products/s (50K would take ~12 h). Inserted in random order, so any prefix is still a random sample.
+The random sample was drawn before package size was added to the dedup key, so products that differ only in size are under-represented in the random part. I added 595 products on purpose (top-up of five categories to 250 each, plus anchor products for specific golden-set questions). The corpus is therefore not a pure random sample, and all evaluation numbers describe this corpus.
 
 ## English-only text
 Checked rather than assumed: 54% of US products have no ingredient text at all, and only ~0.1% have text under `main` without `en`. A fallback is not worth the complexity.
@@ -39,11 +40,26 @@ Four values (yes, no, maybe, unknown) instead of true/false, because "not vegan"
 ## Tags
 Labels, allergens and analysis tags are stored as arrays with GIN indexes, so any tag can be filtered. Absence of a tag is not evidence (a product without `en:organic` may still be organic). Mapping user words to tag names (gluten-free = `en:no-gluten`) is a job for an agent tool in week 3.
 
-## Definition of "low sugar"
-Under 5 g per 100 g (the EU "low sugars" claim threshold for solid foods). A fixed, documented threshold keeps answers reproducible; the agent should use the same definition.
+## Nutrition thresholds (EU Regulation 1924/2006 nutrition claims)
+Fixed, documented thresholds keep answers reproducible, and the agent should use the same ones.
+- Low sugars: up to 5 g per 100 g (solids), 2.5 g per 100 ml (liquids). Sugars-free / zero sugar: up to 0.5 g.
+- Low energy: up to 40 kcal per 100 g, 20 kcal per 100 ml.
+- High protein: at least 20% of the energy from protein (protein_g x 4 >= 0.2 x kcal).
+- High fibre: at least 6 g per 100 g. Low fat: up to 3 g per 100 g. Low saturated fat: up to 1.5 g per 100 g.
+My own assumptions (not EU): "unsweetened" = up to 1 g sugars per 100 ml; "sweet" = at least 5 g sugars; "child friendly" = name or brand contains kid, kids, child, children, junior, jr, animal, bunny or teddy. The last rule was widened after the strict version matched nothing and missed obvious animal crackers; I wrote this down so it is not mistaken for tuning to results.
 
 ## Lesson from the second baseline test
 Putting labels into the card text did not fix "vegan, low sugar": vector search cannot enforce constraints. Hard constraints go to SQL, and the semantic part handles the rest.
+
+## Golden set and metrics
+50 questions plus one extra no-answer question: filters, tags and negation, numeric limits, product lookups, comparisons, no-answer questions, and paraphrase / typo / Hebrew variants. Ground truth comes from SQL rules on structured fields, not hand labels, because many questions have hundreds of valid answers (856 products are vegan with under 5 g sugar), so recall@5 would be meaningless. Metrics: per-constraint satisfaction, precision@5, and precision normalized by min(5, size of the true answer set), since a question with 1 valid product can never score above 20%. Comparisons need one product per entity in the top 5. 15 questions are a held-out test set that I do not tune on.
+
+## Lessons from the baseline evaluation
+- Always break results down by question type: one global number (49%) hid that meaning and lookups score 89-96% while numeric limits and tags score 13-24%.
+- Information missing from the card text (palm oil, gluten) can never be found by vector search.
+- A question's ground truth can be wrong too: I assumed a cracker with 0 g carbohydrates was bad data. I checked the record, and it was a real cheese crisp whose energy matched its macros. Check the record before calling something an error.
+- A single query can fail to retrieve both sides of a comparison (Keebler vs Cheez-It returned only Cheez-It), which argues for one retrieval per entity.
+- The local embedding model handled a Hebrew query against English products, at a moderate cost in precision.
 
 ## Heads-up
 Instacart has no barcodes, so joining it to Open Food Facts needs name matching (decide in week 3).

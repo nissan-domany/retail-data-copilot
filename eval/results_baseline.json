@@ -1,0 +1,100 @@
+{
+  "q01": {
+    "answer_set_size": 214,
+    "per_constraint": {
+      "snack": 1.0,
+      "cheese": 1.0
+    },
+    "precision_at_k": 1.0
+  },
+  "q02": {
+    "answer_set_size": 49,
+    "per_constraint": {
+      "cereal": 0.8,
+      "chocolate": 1.0
+    },
+    "precision_at_k": 0.8
+  },
+  "q03": {
+    "answer_set_size": 0,
+    "per_constraint": {
+      "cracker": 1.0,
+      "marketed_to_kids": 0.0
+    },
+    "precision_at_k": 0.0
+  },
+  "q04": {
+    "answer_set_size": 43,
+    "per_constraint": {
+      "soda": 0.6,
+      "sugars<=0.5": 1.0
+    },
+    "precision_at_k": 0.6
+  },
+  "q05": {
+    "answer_set_size": 0,
+    "per_constraint": {
+      "chocolate": 0.0,
+      "bar": 0.8,
+      "high_protein": 1.0
+    },
+    "precision_at_k": 0.0
+  },
+  "q06": {
+    "answer_set_size": 3,
+    "per_constraint": {
+      "snack": 0.6,
+      "vegan": 0.6,
+      "low_energy<=40kcal": 0.0,
+      "sweet(sugars>=5)": 0.8
+    },
+    "precision_at_k": 0.0
+  },
+  "q07": {
+    "answer_set_size": 1,
+    "per_constraint": {
+      "yogurt": 0.8,
+      "high_protein": 0.6,
+      "low_energy<=40kcal": 0.0
+    },
+    "precision_at_k": 0.0
+  },
+  "q08": {
+    "answer_set_size": 743,
+    "per_constraint": {
+      "cereal": 0.8,
+      "no_peanut_evidence": 0.4
+    },
+    "precision_at_k": 0.4
+  },
+  "q09": {
+    "answer_set_size": 52,
+    "per_constraint": {
+      "plant_milk": 0.8,
+      "organic": 0.6,
+      "palm_oil_free": 0.8
+    },
+    "precision_at_k": 0.6
+  },
+  "q10": {
+    "answer_set_size": 29,
+    "per_constraint": {
+      "snack": 0.8,
+      "gluten_free": 0.0,
+      "size<=100g": 0.0
+    },
+    "precision_at_k": 0.0
+  },
+  "q11": {
+    "groups_covered": 1.0,
+    "mrr": 1.0
+  },
+  "q12": {
+    "groups_covered": 0.6666666666666666,
+    "mrr": 0.25
+  },
+  "q13": {
+    "groups_covered": 1.0,
+    "mrr": 1.0
+  }
+}
