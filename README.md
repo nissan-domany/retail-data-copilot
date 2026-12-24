@@ -10,7 +10,7 @@ An AI assistant that answers questions about grocery products using retrieval-au
 
 ## Architecture
 ```
-question -> FastAPI -> embed (bge-m3, Ollama) -> pgvector top-5 -> Claude (answer + citations)
+question -> [LLM filter extraction -> SQL WHERE] -> embed (bge-m3) -> pgvector top-5 -> Claude (answer + citations)
 ```
 
 ## Data quality findings
@@ -42,6 +42,19 @@ In the 10K sample, 856 products (8.6%) are vegan with under 5 g sugar per 100 g,
 | Paraphrase, typo and Hebrew variants | 4 | 55% |
 
 Comparisons: 5.5 of 6 entities retrieved. What it shows: vector search handles meaning and names but ignores numbers and negation ("peanut free" returned peanut butter; "cereal under 5 g sugar" returned 0 of 5 valid cereals while 421 exist). Information missing from the card cannot be retrieved. One query for a comparison can miss one side. A Hebrew question retrieved English products, so the multilingual embeddings work. 15 questions are held out as a test set. Run it with `uv run python scripts/run_eval.py`.
+
+### Experiment 2: LLM-extracted filters
+An LLM turns the question into structured filters (numeric limits, diets, labels, category, package size) that are applied in SQL before the vector ranking. Tags and diets went from 24% to 91%, numeric limits from 13% to 94%, on the full set; on the 15 held-out test questions every group reached 100% (baseline 25-100%). Filters cannot help comparisons or products that are not in the data, so a LangGraph agent with one search per product comes next. Requests that cannot be filtered (halal, "child friendly") are listed as unsupported and shown to the user.
+
+| Question type | baseline | filters2 |
+|---|---|---|
+| Meaning (words in name or category) | 89% | 97% |
+| Product lookup | 96% | 100% |
+| Tags, diets and negation | 24% | 91% |
+| Numeric limits | 13% | 94% |
+| Paraphrase, typo and Hebrew variants | 55% | 100% |
+split = all
+improved: 26   got worse: 0
 
 ## Limitations
 - Vector search ignores numeric constraints and negation (measured above).

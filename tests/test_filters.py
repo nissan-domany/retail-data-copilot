@@ -1,0 +1,54 @@
+import pytest
+from pydantic import ValidationError
+
+from retail_data_copilot.filters import Filters, to_sql
+
+
+def test_empty_filters_match_everything():
+    assert to_sql(Filters()) == ("TRUE", [])
+
+
+def test_numeric_values_are_parameters_not_text():
+    f = Filters(category="cereal", numeric=[{"field": "sugars_g", "op": "<", "value": 5}])
+    sql, params = to_sql(f)
+    assert "(sugars_g < %s)" in sql
+    assert params == [5.0]
+
+
+def test_parameter_order_matches_placeholders():
+    f = Filters(numeric=[{"field": "protein_g", "op": ">=", "value": 10}], gluten_free=True, max_size_g=100)
+    sql, params = to_sql(f)
+    assert sql.index("protein_g") < sql.index("size_value")
+    assert params == [10.0, 100.0]
+
+
+def test_literal_percent_signs_are_escaped():
+    sql, _ = to_sql(Filters(peanut_free=True))
+    assert "%%peanut%%" in sql
+
+
+@pytest.mark.parametrize("bad", [
+    {"numeric": [{"field": "salt_g", "op": "<", "value": 1}]},                      # field not allowed
+    {"numeric": [{"field": "sugars_g", "op": "; DROP TABLE products", "value": 1}]},  # operator not allowed
+    {"category": "pizza"},                                                           # unknown category
+    {"unknown_key": True},                                                           # extra key
+])
+def test_invalid_model_output_is_rejected(bad):
+    with pytest.raises(ValidationError):
+        Filters.model_validate(bad)
+
+def test_high_protein_flag_uses_the_energy_rule():
+    sql, _ = to_sql(Filters(high_protein=True))
+    assert "protein_g * 4 >= 0.2 * energy_kcal" in sql
+
+def test_label_flags_match_all_tag_variants():
+    sql, _ = to_sql(Filters(kosher=True))
+    assert "en:kosher" in sql and "en:orthodox-union-kosher" in sql
+
+def test_unsupported_is_never_used_in_sql():
+    assert to_sql(Filters(unsupported=["halal"])) == ("TRUE", [])
+
+def test_nutriscore_is_a_parameter_list():
+    sql, params = to_sql(Filters(nutriscore=["a", "b"]))
+    assert "nutriscore_grade = ANY(%s)" in sql
+    assert params == [["a", "b"]]

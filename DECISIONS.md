@@ -61,5 +61,12 @@ Putting labels into the card text did not fix "vegan, low sugar": vector search 
 - A single query can fail to retrieve both sides of a comparison (Keebler vs Cheez-It returned only Cheez-It), which argues for one retrieval per entity.
 - The local embedding model handled a Hebrew query against English products, at a moderate cost in precision.
 
+## Experiment 2: LLM-extracted filters (kept)
+The LLM never writes SQL. It fills a fixed JSON schema (whitelisted fields, operators and categories; unknown keys are rejected) and our code builds a parameterized WHERE clause, so a bad output cannot change the query. Any failure falls back to plain vector search. If the filters match fewer than 5 products I return fewer: padding with products that break the filters is the baseline's mistake.
+
+Schema rule: add a filter only if the data covers enough products, the meaning is an exact SQL rule I can document, wrongly excluding products is acceptable, and people ask for it. Label flags need at least ~100 products (~1% of the corpus). Everything else is returned in an `unsupported` list, never used in SQL, so it can be logged and told to the user instead of silently dropped.
+
+Lessons: a hard filter on patchy data removes valid products (high protein chocolate bar lost every protein bar because their category is not "chocolate"; fixed in the prompt, not by loosening the data rules). The scores are partly circular because filters and ground truth share SQL definitions, so they show the definitions are applied, not that users are satisfied. Impossible numeric requests now abstain automatically; products that are not in the data are not caught by filters.
+
 ## Heads-up
 Instacart has no barcodes, so joining it to Open Food Facts needs name matching (decide in week 3).

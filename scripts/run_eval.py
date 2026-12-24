@@ -1,39 +1,27 @@
 """Retrieval evaluation on the golden set.
 
-Usage: uv run python scripts/run_eval.py [--k 5] [--label baseline] [--split all|dev|test]
-Writes eval/results_<label>_<split>.json so before/after experiments can be compared.
+Usage: uv run python scripts/run_eval.py [--k 5] [--label baseline] [--split all|dev|test] [--filters]
+--filters = experiment 2: LLM-extracted filters applied as a SQL WHERE before the vector ranking.
+Writes eval/results_<label>_<split>.json.
 """
 import argparse
 import json
 import os
+import sys
 from pathlib import Path
 
-import httpx
 import psycopg
 from dotenv import load_dotenv
 
-from retail_data_copilot.golden import QUESTIONS, GROUPS
-import sys
+from retail_data_copilot.golden import GROUPS, QUESTIONS
+from retail_data_copilot.search import search
 
 sys.stdout.reconfigure(encoding="utf-8")
-
 load_dotenv()
 
 
 def esc(sql: str) -> str:
     return sql.replace("%", "%%")  # literal % inside a query that also has parameters
-
-
-def embed(text: str) -> str:
-    r = httpx.post("http://localhost:11434/api/embed", json={"model": "bge-m3", "input": text}, timeout=60)
-    r.raise_for_status()
-    return "[" + ",".join(str(x) for x in r.json()["embeddings"][0]) + "]"
-
-
-def retrieve(cur, question: str, k: int):
-    cur.execute("SELECT code, name, brands FROM products WHERE embedding IS NOT NULL "
-                "ORDER BY embedding <=> %s::vector LIMIT %s", (embed(question), k))
-    return cur.fetchall()
 
 
 def count_where(cur, preds: dict) -> int:
@@ -54,19 +42,21 @@ def show(hits, sat):
         print(f"  {i}. [{marks}] {h[1][:55]} | {(h[2] or '')[:20]}")
 
 
-def score_constraints(cur, q, hits):
+def score_constraints(cur, q, hits, k):
     names = list(q["constraints"])
     codes = [h[0] for h in hits]
     sat = satisfied(cur, codes, q["constraints"])
     n_all = count_where(cur, q["constraints"])
-    per = {n: sum(sat[c][i] for c in codes) / len(hits) for i, n in enumerate(names)}
+    per = {n: sum(sat[c][i] for c in codes) / max(len(hits), 1) for i, n in enumerate(names)}
     valid = [c for c in codes if all(sat[c])]
-    precision = len(valid) / len(hits)
-    ceiling = min(len(hits), n_all)
+    precision = len(valid) / k
+    ceiling = min(k, n_all)
     normalized = len(valid) / ceiling if ceiling else None
     print(f"  valid products in DB: {n_all}" + ("  -> expected behaviour: ABSTAIN" if n_all == 0 else ""))
     if q.get("expect") == "abstain" and n_all > 0:
         print("  !! this question was meant to have NO valid answer, but the DB has some: fix the question")
+    if not hits:
+        print("  returned nothing" + (" (correct abstention)" if n_all == 0 else " (missed valid products)"))
     show(hits, sat)
     print(f"  constraints: {' | '.join(names)}")
     print("  per-constraint: " + ", ".join(f"{n}={v:.0%}" for n, v in per.items()))
@@ -117,6 +107,7 @@ def main():
     ap.add_argument("--k", type=int, default=5)
     ap.add_argument("--label", default="baseline")
     ap.add_argument("--split", choices=["all", "dev", "test"], default="all")
+    ap.add_argument("--filters", action="store_true")
     args = ap.parse_args()
     qs = [q for q in QUESTIONS if args.split == "all" or q.get("split", "dev") == args.split]
 
@@ -128,27 +119,33 @@ def main():
             print(f"\n{q['id']} [{q.get('split', 'dev')}]  {q['text']}")
             if q.get("caveat"):
                 print(f"  note: {q['caveat']}")
-            hits = retrieve(cur, q["text"], args.k)
+            hits, f = search(cur, q["text"], args.k, use_filters=args.filters)
+            used = f.model_dump(exclude_defaults=True)
+            if args.filters:
+                print(f"  filters: {used}")
             if q["type"] == "constraints":
-                results[q["id"]] = score_constraints(cur, q, hits)
+                r = score_constraints(cur, q, hits, args.k)
             elif q["type"] == "compare":
-                results[q["id"]] = score_compare(cur, q, hits)
+                r = score_compare(cur, q, hits)
             else:
-                results[q["id"]] = score_pinned(q, hits)
+                r = score_pinned(q, hits)
+            r["returned"] = len(hits)
+            r["filters"] = used
+            results[q["id"]] = r
 
     cons = [results[q["id"]] for q in qs
             if q["type"] == "constraints" and results[q["id"]]["normalized"] is not None]
     multi = [results[q["id"]] for q in qs if q["type"] in ("pinned", "compare")]
-    abstain = [q["id"] for q in qs
-               if q["type"] == "constraints" and results[q["id"]]["answer_set_size"] == 0]
-    print(f"\n=== SUMMARY (split={args.split}, k={args.k}) ===")
+    noans = [q["id"] for q in qs if q["type"] == "constraints" and results[q["id"]]["answer_set_size"] == 0]
+    silent = [i for i in noans if results[i]["returned"] == 0]
+    print(f"\n=== SUMMARY (split={args.split}, k={args.k}, filters={args.filters}) ===")
     if cons:
         print(f"filter/lookup questions ({len(cons)}): mean normalized precision = "
               f"{sum(r['normalized'] for r in cons) / len(cons):.0%}")
     if multi:
         print(f"pinned/compare questions ({len(multi)}): mean entities covered = "
               f"{sum(r['groups_covered'] for r in multi) / len(multi):.0%}")
-    print(f"no-answer questions ({len(abstain)}): scored later, on the generated answers")
+    print(f"no-answer questions: {len(noans)}; returned nothing (correct abstention): {len(silent)}")
     print("by question type (mean normalized precision):")
     for name, ids in GROUPS.items():
         vals = [results[i]["normalized"] for i in ids
