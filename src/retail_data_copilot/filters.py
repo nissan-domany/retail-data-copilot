@@ -59,6 +59,23 @@ FLAG_SQL = {
     "no_preservatives": has_label("en:no-preservatives"),
 }
 
+FLAG_MEANING = {
+    "vegan": "vegan according to the ingredient analysis or the label",
+    "vegetarian": "vegetarian according to the ingredient analysis or the label",
+    "organic": "carries an organic label (unlabeled products may also be organic)",
+    "gluten_free": "carries a gluten-free label and has no gluten allergen tag",
+    "kosher": "carries a kosher label (unlabeled products may also be kosher)",
+    "non_gmo": "carries a non-GMO label",
+    "palm_oil_free": "the ingredient analysis found no palm oil",
+    "peanut_free": "no peanut allergen tag and no 'peanut' in the ingredient text; NOT a guarantee, "
+                   "because allergen and ingredient data are often missing",
+    "no_artificial_flavors": "carries a no-artificial-flavors label",
+    "no_preservatives": "carries a no-preservatives label",
+    "high_protein": "at least 20% of the energy comes from protein",
+}
+ALLERGEN_FLAGS = {"peanut_free", "gluten_free"}
+ALLERGEN_CAVEAT = ("Allergen information is often incomplete. 'Free of X' here means X is not listed, "
+                   "which is not a guarantee. If you have an allergy or celiac disease, check the package.")
 
 def esc(sql: str) -> str:
     return sql.replace("%", "%%")  # a literal % in a query that also has parameters

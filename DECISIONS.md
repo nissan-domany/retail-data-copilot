@@ -68,5 +68,9 @@ Schema rule: add a filter only if the data covers enough products, the meaning i
 
 Lessons: a hard filter on patchy data removes valid products (high protein chocolate bar lost every protein bar because their category is not "chocolate"; fixed in the prompt, not by loosening the data rules). The scores are partly circular because filters and ground truth share SQL definitions, so they show the definitions are applied, not that users are satisfied. Impossible numeric requests now abstain automatically; products that are not in the data are not caught by filters.
 
+## The answer step: tell the model what the filters mean
+The first version told Claude "peanut_free filter applied", and it answered "all five cereals are peanut-free". The filter only means no peanut tag and no "peanut" in the ingredient text, and 54% of products have no ingredient text. Now the model is told what each applied flag means, which requirements could not be applied, and that it must never say a product is free of an allergen. A fixed allergen warning is also returned in a separate `caveats` field whenever peanut-free or gluten-free is used, so a safety message never depends on the model remembering it. When the filters match no product, the app returns a fixed message and the filters used, with no model call: nothing to cite, and the user can see if a filter was too strict.
+Latency per question is about 8-11 s on CPU (filter extraction 1-2 s, search 4+ s, answer 2-5 s). The extra LLM call is a small part of that. Nutrition is stored per 100 g only, so per-serving or per-can requests cannot be matched.
+
 ## Heads-up
 Instacart has no barcodes, so joining it to Open Food Facts needs name matching (decide in week 3).

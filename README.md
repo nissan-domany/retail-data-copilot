@@ -12,6 +12,7 @@ An AI assistant that answers questions about grocery products using retrieval-au
 ```
 question -> [LLM filter extraction -> SQL WHERE] -> embed (bge-m3) -> pgvector top-5 -> Claude (answer + citations)
 ```
+`POST /ask` returns the answer, the sources, the filters that were applied, the requirements that could not be applied (`unsupported`), allergen `caveats` and `timing_ms` per step. Requests that cannot be filtered (halal, "child friendly") are reported instead of silently dropped, and the model is told to check them itself against the product text.
 
 ## Data quality findings
 | Check | Products |
@@ -61,6 +62,7 @@ improved: 26   got worse: 0
 - Local embedding on a CPU is slow (~1.15 products/s), so the index is limited to ~10K products for now.
 - Only 21% of products have a parsed package size; unknown size never counts as a match.
 - The corpus is a random sample plus targeted additions, so scores describe this corpus, not all of Open Food Facts.
+- - Nutrition is per 100 g only (no per-serving matching), and one question takes about 8-11 s on a CPU.
 
 ## Roadmap
 Week 2 experiments, one change at a time, scored on the dev questions: hybrid search, question-to-filter extraction, reranking, HNSW index. Then a LangGraph agent with SQL tools over Instacart data, an MCP server, tracing, and a fully local on-prem setup.

@@ -1,11 +1,15 @@
 import os
+import time
 
 import anthropic
-import httpx
 import psycopg
 from dotenv import load_dotenv
 from fastapi import FastAPI
 from pydantic import BaseModel
+
+from retail_data_copilot.extract import extract_filters
+from retail_data_copilot.filters import ALLERGEN_CAVEAT, ALLERGEN_FLAGS, FLAG_MEANING
+from retail_data_copilot.search import search
 
 load_dotenv()
 
@@ -15,9 +19,15 @@ LLM_MODEL = os.getenv("LLM_MODEL", "claude-haiku-5-5")  # cheap model for the ba
 TOP_K = 5
 
 SYSTEM = (
-    "You answer questions about grocery products. Use ONLY the products provided. "
-    "Cite the products you rely on as [1], [2], etc. "
-    "If none of the products answer the question, say so instead of guessing."
+    "You answer questions about grocery products. Use ONLY the products provided and the notes about the "
+    "search; do not add outside facts, rules or calculations, and do not speculate about data you were not "
+    "given. Cite the products you rely on as [1], [2], etc. "
+    "If none of the products answer the question, say so instead of guessing. "
+    "You are told which filters were applied (every product shown meets them, in the sense described) and "
+    "which requirements could NOT be applied. For requirements that were not applied, check each product "
+    "yourself against its text, and if you cannot confirm a requirement, say so plainly. "
+    "A missing label is not proof that a product lacks that property. "
+    "Never say a product is free of an allergen or safe for an allergy: say the allergen is not listed."
 )
 
 
@@ -25,31 +35,49 @@ class Question(BaseModel):
     question: str
 
 
-def embed(text: str) -> list[float]:
-    r = httpx.post("http://localhost:11434/api/embed",
-                   json={"model": "bge-m3", "input": [text]}, timeout=120)
-    r.raise_for_status()
-    return r.json()["embeddings"][0]
-
-
-def search(vec: list[float], k: int):
-    with psycopg.connect(host="localhost", port=5432, dbname="copilot", user="copilot",
-                         password=os.environ["POSTGRES_PASSWORD"]) as conn:
-        return conn.execute(
-            "SELECT code, name, brands, card FROM products "
-            "ORDER BY embedding <=> %s::vector LIMIT %s", (str(vec), k)).fetchall()
+def ms(t0: float) -> int:
+    return round((time.perf_counter() - t0) * 1000)
 
 
 @app.post("/ask")
 def ask(q: Question):
-    products = search(embed(q.question), TOP_K)
+    t0 = time.perf_counter()
+    filters = extract_filters(q.question)
+    t_extract = ms(t0)
+    applied = filters.model_dump(exclude_defaults=True, exclude={"unsupported"})
+    unsupported = filters.unsupported
+    meaning = [f"{k}: {FLAG_MEANING[k]}" for k, v in applied.items() if v is True and k in FLAG_MEANING]
+    caveats = [ALLERGEN_CAVEAT] if ALLERGEN_FLAGS & set(applied) else []
+
+    t0 = time.perf_counter()
+    with psycopg.connect(host="localhost", port=5432, dbname="copilot", user="copilot",
+                         password=os.environ["POSTGRES_PASSWORD"]) as conn:
+        products, _ = search(conn.cursor(), q.question, TOP_K, filters=filters)
+    t_search = ms(t0)
+
+    if not products:  # nothing to cite: say so directly instead of asking the model
+        text = f"I found no products that match all of these requirements: {applied or 'none'}."
+        if unsupported:
+            text += f" I also could not filter by: {', '.join(unsupported)}."
+        return {"answer": text, "sources": [], "filters": applied, "unsupported": unsupported, "caveats": caveats,
+                "timing_ms": {"extract": t_extract, "search": t_search, "answer": 0}}
+
     context = "\n\n".join(f"[{i}] {card}" for i, (_, _, _, card) in enumerate(products, 1))
+    notes = (f"Filters already applied to the search: {applied or 'none'}\n"
+             f"What the applied flags mean: {'; '.join(meaning) or 'n/a'}\n"
+             f"Requirements NOT applied (check them yourself): {unsupported or 'none'}")
+    t0 = time.perf_counter()
     msg = llm.messages.create(
         model=LLM_MODEL, max_tokens=2000, system=SYSTEM,
-        messages=[{"role": "user", "content": f"Products:\n{context}\n\nQuestion: {q.question}"}],
+        messages=[{"role": "user", "content": f"{notes}\n\nProducts:\n{context}\n\nQuestion: {q.question}"}],
     )
+    t_answer = ms(t0)
     return {
-                "answer": "".join(b.text for b in msg.content if b.type == "text"),
+        "answer": "".join(b.text for b in msg.content if b.type == "text"),
         "sources": [{"ref": i, "code": c, "name": n, "brands": b}
                     for i, (c, n, b, _) in enumerate(products, 1)],
+        "filters": applied,
+        "unsupported": unsupported,
+        "caveats": caveats,
+        "timing_ms": {"extract": t_extract, "search": t_search, "answer": t_answer},
     }

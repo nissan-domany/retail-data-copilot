@@ -29,7 +29,9 @@ Rules:
 - Flags: vegan, vegetarian, organic, gluten_free, kosher, non_gmo, palm_oil_free, peanut_free, no_artificial_flavors, no_preservatives. "Up to 100g package" -> max_size_g = 100.
 - unsupported: short phrases for hard requirements you recognize but cannot express with the filters above (a certification, diet, ingredient exclusion or number we do not have, e.g. "halal", "child friendly"). Never put tastes, flavors, brands or product names there.
 - Never filter on taste, flavor, brand, product names or vague qualities (salty, crunchy, cheese flavor, child friendly): the semantic search handles those.
-- The question may be in any language, such as Hebrew; extract the same filters."""
+- The question may be in any language, such as Hebrew; extract the same filters.
+- Every hard requirement in the question must end up either as a filter or in unsupported. Never drop one silently.
+- If you cannot tell what a requirement means (no clear direction such as "with 100 calories", or a per-serving amount you cannot convert), put it in unsupported instead of guessing."""
 
 TOOL = {
     "name": "set_filters",

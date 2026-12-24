@@ -11,14 +11,14 @@ def embed(text: str) -> str:
     return "[" + ",".join(str(x) for x in r.json()["embeddings"][0]) + "]"
 
 
-def search(cur, question: str, k: int = 5, use_filters: bool = False):
-    """Return (hits, filters). Hits are (code, name, brands). The filters narrow the candidates;
-    the vector distance ranks what is left. No fallback: if the filters match fewer than k products,
-    we return fewer, because padding with products that break the filters is exactly the baseline's mistake."""
-    f = extract_filters(question) if use_filters else Filters()
+def search(cur, question: str, k: int = 5, use_filters: bool = False, filters: Filters | None = None):
+    """Return (hits, filters). Hits are (code, name, brands, card). The filters narrow the candidates;
+    vector distance ranks what is left. No fallback: if the filters match fewer than k products we
+    return fewer, because padding with products that break the filters is the baseline's mistake."""
+    f = filters if filters is not None else (extract_filters(question) if use_filters else Filters())
     where, params = to_sql(f)
     cur.execute(
-        "SELECT code, name, brands FROM products WHERE embedding IS NOT NULL AND " + where +
+        "SELECT code, name, brands, card FROM products WHERE embedding IS NOT NULL AND " + where +
         " ORDER BY embedding <=> %s::vector LIMIT %s",
         [*params, embed(question), k],
     )
