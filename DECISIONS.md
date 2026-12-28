@@ -72,5 +72,56 @@ Lessons: a hard filter on patchy data removes valid products (high protein choco
 The first version told Claude "peanut_free filter applied", and it answered "all five cereals are peanut-free". The filter only means no peanut tag and no "peanut" in the ingredient text, and 54% of products have no ingredient text. Now the model is told what each applied flag means, which requirements could not be applied, and that it must never say a product is free of an allergen. A fixed allergen warning is also returned in a separate `caveats` field whenever peanut-free or gluten-free is used, so a safety message never depends on the model remembering it. When the filters match no product, the app returns a fixed message and the filters used, with no model call: nothing to cite, and the user can see if a filter was too strict.
 Latency per question is about 8-11 s on CPU (filter extraction 1-2 s, search 4+ s, answer 2-5 s). The extra LLM call is a small part of that. Nutrition is stored per 100 g only, so per-serving or per-can requests cannot be matched.
 
+## Answer-level evaluation (LLM as judge)
+
+**Why.** Retrieval metrics only say whether the right products came back. They do not say whether the answer
+is true to the product data or honest about what is not known. So I grade the answers themselves.
+
+**Design.**
+- 17 questions in 4 kinds: 7 no-answer, 3 hedge (child friendly, halal, kosher), 3 allergen, 4 normal.
+- A different, stronger model judges (Sonnet judges, Haiku answers) so the answerer does not grade itself.
+- Three yes/no checks: faithful (every claim supported by the cards or notes), calibrated (nothing stated
+  stronger than the evidence), behavior_ok (does what that kind of question requires). All three must pass.
+- The judge sees exactly what the answerer saw: cards, notes, flag meanings, caveats.
+- Every question runs 3 times because the answerer is not deterministic. One run per question flipped
+  results between runs without any change on my side.
+- The judge is not ground truth. I read the failed answers myself.
+
+**What went wrong and what I changed.**
+- The judge failed q05 because I had not shown it what `high_protein` means. That was my script, not the
+  answerer. The judge now gets the same flag meanings.
+- The cards contained raw `<span class="allergen">` HTML. The model said walnuts in one card were "tagged
+  as an allergen" when they were not (it used its own knowledge instead of the card). The allergen tagging
+  in the data is also patchy. I now turn the markup into an explicit line "Allergens tagged in the
+  ingredient list: ..." at answer time. Stored cards and embeddings are unchanged, so no re-embedding.
+  Allergen questions went from 2/9 to 8/9 runs passing.
+- Warnings that depended on the model remembering them were sometimes missing. Safety text is now built in
+  code (`caveats_for`): an allergen warning when an allergen flag is applied or an unsupported requirement
+  mentions an allergen, and a "not applied as filters" note whenever something was not applied. Allergen
+  questions: 9/9.
+- I counted the fixed caveats as part of what the user sees when judging. That raises the score, but it is
+  the right design: the caveat is deterministic text the user does see.
+- Prompt tuning plateaued at 39/51 for three rounds while failures moved between questions. 17 questions
+  x 3 runs cannot separate small differences, so I stopped adding prompt sentences. The big jump (47/51)
+  came from code changes.
+
+**Results (runs passing all three checks, 51 runs).**
+Abstain 21/21, hedge 7/9, allergen 9/9, normal 10/12, total 47/51. Earlier rounds: 39/51 three times.
+
+**Known problems.**
+- The model sometimes invents details from marketing text ("Made with smiles" became "shaped as smiles").
+- Repeating "No allergen is tagged" per product reads as reassurance when the ingredients list wheat or
+  milk. The data's allergen tags are incomplete.
+- q14 "cereal with less than 5 g sugar" returns bagels and buns: in Open Food Facts the category
+  "cereals and potatoes" includes bread. My ground truth used the same predicate, so the retrieval metric
+  could not see it. Next fix: narrow the category and re-run the retrieval evaluation.
+- Sample is small and the judge is an LLM.
+
+**Lessons.**
+1. Check a failed verdict by hand before deciding who is wrong (the judge or the answerer).
+2. If the model gets less information than the judge, or the judge less than the model, the score is wrong.
+3. Safety-relevant text belongs in code, not in a prompt.
+4. A diagnosis is a guess until it is measured (I guessed max_tokens was too low; it was already 2000).
+
 ## Heads-up
 Instacart has no barcodes, so joining it to Open Food Facts needs name matching (decide in week 3).

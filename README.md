@@ -13,6 +13,7 @@ An AI assistant that answers questions about grocery products using retrieval-au
 question -> [LLM filter extraction -> SQL WHERE] -> embed (bge-m3) -> pgvector top-5 -> Claude (answer + citations)
 ```
 `POST /ask` returns the answer, the sources, the filters that were applied, the requirements that could not be applied (`unsupported`), allergen `caveats` and `timing_ms` per step. Requests that cannot be filtered (halal, "child friendly") are reported instead of silently dropped, and the model is told to check them itself against the product text.
+Allergen warnings and "these requirements were not applied as filters" notes are built in code, not left to the model.
 
 ## Data quality findings
 | Check | Products |
@@ -57,12 +58,32 @@ An LLM turns the question into structured filters (numeric limits, diets, labels
 split = all
 improved: 26   got worse: 0
 
+### Answer-level evaluation (LLM as judge)
+
+17 questions (no-answer, hedge, allergen, normal), each answered 3 times and graded by a stronger model on
+faithfulness, calibration and correct behavior. Share of runs passing all three checks:
+
+| Kind | Early version | Current |
+|---|---|---|
+| no-answer | 20/21 | 21/21 |
+| hedge | 8/9 | 7/9 |
+| allergen | 2/9 | 9/9 |
+| normal | 9/12 | 10/12 |
+| **total** | **39/51** | **47/51** |
+
+The biggest gains came from code changes, not prompt wording: plain-text cards with an explicit
+"allergens tagged" line, and safety caveats built in code. Small sample; the judge is an LLM and I
+checked its verdicts by hand. Details in `DECISIONS.md`.
+
 ## Limitations
 - Vector search ignores numeric constraints and negation (measured above).
 - Local embedding on a CPU is slow (~1.15 products/s), so the index is limited to ~10K products for now.
 - Only 21% of products have a parsed package size; unknown size never counts as a match.
 - The corpus is a random sample plus targeted additions, so scores describe this corpus, not all of Open Food Facts.
-- - Nutrition is per 100 g only (no per-serving matching), and one question takes about 8-11 s on a CPU.
+- Nutrition is per 100 g only (no per-serving matching), and one question takes about 8-11 s on a CPU.
+- Allergen tags in Open Food Facts are incomplete, so "no allergen tagged" never means "allergen-free"; the app says so.
+- Answers vary between runs; evaluation repeats each question 3 times.
+- The `cereal` category currently includes some bread products (fix planned).
 
 ## Roadmap
 Week 2 experiments, one change at a time, scored on the dev questions: hybrid search, question-to-filter extraction, reranking, HNSW index. Then a LangGraph agent with SQL tools over Instacart data, an MCP server, tracing, and a fully local on-prem setup.
