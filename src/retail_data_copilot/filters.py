@@ -76,6 +76,21 @@ FLAG_MEANING = {
 ALLERGEN_FLAGS = {"peanut_free", "gluten_free"}
 ALLERGEN_CAVEAT = ("Allergen information is often incomplete. 'Free of X' here means X is not listed, "
                    "which is not a guarantee. If you have an allergy or celiac disease, check the package.")
+import re  # if not already imported
+
+NOT_APPLIED_CAVEAT = ("These requirements were not applied as filters, so the search did not guarantee "
+                      "them: {items}. Check each product yourself.")
+_ALLERGY_WORDS = re.compile(
+    r"\b(allerg\w*|nuts?|peanuts?|gluten|lactose|dairy|milk|eggs?|soy|sesame|shellfish|fish|wheat|celiac)\b", re.I)
+
+
+def caveats_for(applied: dict, unsupported: list[str]) -> list[str]:
+    out = []
+    if unsupported:
+        out.append(NOT_APPLIED_CAVEAT.format(items="; ".join(unsupported)))
+    if ALLERGEN_FLAGS & set(applied) or any(_ALLERGY_WORDS.search(u) for u in unsupported):
+        out.append(ALLERGEN_CAVEAT)
+    return out
 
 def esc(sql: str) -> str:
     return sql.replace("%", "%%")  # a literal % in a query that also has parameters

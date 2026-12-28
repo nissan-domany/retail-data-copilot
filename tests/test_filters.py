@@ -1,7 +1,7 @@
 import pytest
 from pydantic import ValidationError
 
-from retail_data_copilot.filters import Filters, to_sql
+from retail_data_copilot.filters import Filters, to_sql, caveats_for, ALLERGEN_CAVEAT
 
 
 def test_empty_filters_match_everything():
@@ -52,3 +52,17 @@ def test_nutriscore_is_a_parameter_list():
     sql, params = to_sql(Filters(nutriscore=["a", "b"]))
     assert "nutriscore_grade = ANY(%s)" in sql
     assert params == [["a", "b"]]
+
+
+def test_caveats_unsupported_allergen():
+    out = caveats_for({}, ["nut free"])
+    assert any("not applied" in c for c in out)
+    assert ALLERGEN_CAVEAT in out
+
+
+def test_caveats_allergen_flag_only():
+    assert caveats_for({"peanut_free": True}, []) == [ALLERGEN_CAVEAT]
+
+
+def test_caveats_none():
+    assert caveats_for({"vegan": True}, []) == []

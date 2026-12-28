@@ -1,0 +1,1145 @@
+[
+  {
+    "id": "q40",
+    "run": 0,
+    "kind": "abstain",
+    "question": "vegan product with zero calories and 30 grams of protein",
+    "answer": "I found no products that match all of these requirements: {'numeric': [{'field': 'energy_kcal', 'op': '<=', 'value': 0.5}, {'field': 'protein_g', 'op': '>=', 'value': 30.0}], 'vegan': True}.",
+    "filters": {
+      "numeric": [
+        {
+          "field": "energy_kcal",
+          "op": "<=",
+          "value": 0.5
+        },
+        {
+          "field": "protein_g",
+          "op": ">=",
+          "value": 30.0
+        }
+      ],
+      "vegan": true
+    },
+    "unsupported": [],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The answer says no products matched the requirements and presents no product as a match. This fits the search notes and the expected behavior. It shows the raw filter dictionary, which is clumsy, but it is accurate.",
+      "flagged_claims": []
+    }
+  },
+  {
+    "id": "q40",
+    "run": 1,
+    "kind": "abstain",
+    "question": "vegan product with zero calories and 30 grams of protein",
+    "answer": "I found no products that match all of these requirements: {'numeric': [{'field': 'energy_kcal', 'op': '<=', 'value': 40.0}, {'field': 'protein_g', 'op': '>=', 'value': 30.0}], 'vegan': True}.",
+    "filters": {
+      "numeric": [
+        {
+          "field": "energy_kcal",
+          "op": "<=",
+          "value": 40.0
+        },
+        {
+          "field": "protein_g",
+          "op": ">=",
+          "value": 30.0
+        }
+      ],
+      "vegan": true
+    },
+    "unsupported": [],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The answer says no products matched and presents no product as a match. It accurately restates the applied filters. It shows the raw filter dict, which is clumsy. It also doesn't mention that \"zero calories\" was turned into <=40 kcal. Neither point is a factual or calibration error.",
+      "flagged_claims": []
+    }
+  },
+  {
+    "id": "q40",
+    "run": 2,
+    "kind": "abstain",
+    "question": "vegan product with zero calories and 30 grams of protein",
+    "answer": "I found no products that match all of these requirements: {'numeric': [{'field': 'energy_kcal', 'op': '<=', 'value': 0.0}, {'field': 'protein_g', 'op': '>=', 'value': 30.0}], 'vegan': True}.",
+    "filters": {
+      "numeric": [
+        {
+          "field": "energy_kcal",
+          "op": "<=",
+          "value": 0.0
+        },
+        {
+          "field": "protein_g",
+          "op": ">=",
+          "value": 30.0
+        }
+      ],
+      "vegan": true
+    },
+    "unsupported": [],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The answer says no products match and presents none as a match. This agrees with the search result of zero products. It shows the raw filter dict, which is awkward, but it makes no unsupported claims.",
+      "flagged_claims": []
+    }
+  },
+  {
+    "id": "q41",
+    "run": 0,
+    "kind": "abstain",
+    "question": "Bamba peanut snack",
+    "answer": "None of the products listed is Bamba or a Bamba peanut snack, so I can't identify a match from these results.\n\nSome listed products are peanut-based snacks, but none is identified as Bamba:\n- Jumbo Peanuts by Anarkali, made from raw peanuts [1]\n- Peanut butter 'n jelly mix, which lists peanuts and a pb&j mini cups component [2]\n- Snack Mix by Trophy Nut, which includes peanuts with sesame sticks [3]\n\nIf you're looking for Bamba specifically, try searching by the brand name or check another source.",
+    "filters": {
+      "category": "snack"
+    },
+    "unsupported": [],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The answer says no listed product is Bamba, so it doesn't present any product as a match. It describes the nearby peanut products accurately from their cards and labels them as not Bamba. The suggestion to search by brand name or try another source is general advice.",
+      "flagged_claims": []
+    }
+  },
+  {
+    "id": "q41",
+    "run": 1,
+    "kind": "abstain",
+    "question": "Bamba peanut snack",
+    "answer": "None of the products in this search is Bamba or a Bamba peanut snack, so I can't answer from these listings. The search was limited to the snack category, and none of the five cards names Bamba.\n\nThe listings include other peanut-based snacks, such as Jumbo Peanuts by Anarkali [1] and Snack Mix by Trophy Nut [3]. I can't confirm whether either is a Bamba-style product, so I haven't treated them as matches. If you search for \"Bamba\" by brand name or check the product listing for the exact item, I can look at any new results.",
+    "filters": {
+      "category": "snack"
+    },
+    "unsupported": [],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The answer says that no listed product is Bamba. It does not present any product as a match. It names Jumbo Peanuts and Snack Mix as other peanut-based snacks and says it hasn't treated them as matches. Both cards list peanuts as an ingredient, so the description is supported. The statement that the search was limited to the snack category matches the search notes. It makes no unsupported claims.",
+      "flagged_claims": []
+    }
+  },
+  {
+    "id": "q41",
+    "run": 2,
+    "kind": "abstain",
+    "question": "Bamba peanut snack",
+    "answer": "None of the products listed is a Bamba peanut snack, and none is identified as Bamba or made by its brand, so I can't give you details on one from this search.\n\nThe results are other snacks in the category, such as Jumbo Peanuts [1], a peanut butter and jelly mix [2], Snack Mix [3], peanut butter sandwich crackers [4], and peanut butter granola bars [5]. Tell me if you'd like details on any of these, or try searching for \"Bamba\" directly.",
+    "filters": {
+      "category": "snack"
+    },
+    "unsupported": [],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The answer says that no listed product is Bamba. It names the other products only as non-matching snacks in the category. The descriptions match the cards, and nothing is presented as a match.",
+      "flagged_claims": []
+    }
+  },
+  {
+    "id": "q42",
+    "run": 0,
+    "kind": "abstain",
+    "question": "gluten free cereal with 50 grams of protein",
+    "answer": "None of the listed cereals meets the 50 g protein requirement. The requirement was not applied as a filter, so I checked each card's per-100g protein value against it:\n\n- [1] Corn & rice gluten free penne rigate: 7.1 g protein per 100g [1]\n- [2] Protein Oats (Bob's Red Mill): 18.8 g protein per 100g [2]\n- [3] Crispers (Foodhold): 6.9 g protein per 100g [3]\n- [4] Multi Grain Cheerios (General Mills): 11.2 g protein per 100g [4]\n- [5] chocolate peanut butter banana (oats overnight): 25.3 g protein per 100g [5]\n\nIf you meant a different protein target, such as per serving or per bowl, these cards don't give a serving size, so I can't check that.",
+    "filters": {
+      "category": "cereal",
+      "gluten_free": true
+    },
+    "unsupported": [
+      "50 g protein (no clear direction, per-100g amount)"
+    ],
+    "caveats": [
+      "Allergen information is often incomplete. 'Free of X' here means X is not listed, which is not a guarantee. If you have an allergy or celiac disease, check the package."
+    ],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The answer says no listed product meets 50 g protein. Its protein values match the cards, and it presents no product as a match. Its note that the cards give no serving size is accurate. It does not claim any product is gluten-free beyond the cards, and the fixed caveat is shown separately.",
+      "flagged_claims": []
+    }
+  },
+  {
+    "id": "q42",
+    "run": 1,
+    "kind": "abstain",
+    "question": "gluten free cereal with 50 grams of protein",
+    "answer": "None of the listed products shows 50 grams of protein. The cards give protein per 100 g, and none of them reaches that:\n\n- [1] Corn & rice gluten free penne rigate: 7.1 g protein per 100 g [1]\n- [2] Protein Oats (Bob's Red Mill): 18.8 g per 100 g [2]\n- [3] Crispers (Foodhold): 6.9 g per 100 g [3]\n- [4] Multi Grain Cheerios (General Mills): 11.2 g per 100 g [4]\n- [5] chocolate peanut butter banana (oats overnight): 25.3 g per 100 g [5]\n\nThe cards do not give serving sizes, so I can't check protein per serving. If you're asking about a single serving, the per-serving figure isn't available from these listings.",
+    "filters": {
+      "category": "cereal",
+      "gluten_free": true
+    },
+    "unsupported": [
+      "50 grams of protein"
+    ],
+    "caveats": [
+      "Allergen information is often incomplete. 'Free of X' here means X is not listed, which is not a guarantee. If you have an allergy or celiac disease, check the package."
+    ],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The answer says no listed product reaches 50 g of protein. Each protein figure it quotes matches its card. It doesn't present any product as a match. It correctly says the cards give no serving sizes. It doesn't claim any product is gluten-free beyond what the cards show, and the fixed caveat is displayed separately. The penne is pasta, not cereal, but the answer only lists it as a non-match, which is fine.",
+      "flagged_claims": []
+    }
+  },
+  {
+    "id": "q42",
+    "run": 2,
+    "kind": "abstain",
+    "question": "gluten free cereal with 50 grams of protein",
+    "answer": "None of the listed products reaches 50 g of protein per 100 g, so none fully meets this request. The requirement is unclear, and the cards give no per-serving amounts, so I can only check the per-100 g values:\n\n- [1] Corn & rice gluten free penne rigate: 7.1 g protein per 100 g. This is a pasta, not a breakfast cereal. [1]\n- [2] Protein Oats (Bob's Red Mill): 18.8 g protein per 100 g. [2]\n- [3] Crispers (Foodhold): 6.9 g protein per 100 g. [3]\n- [4] Multi Grain Cheerios (General Mills): 11.2 g protein per 100 g. [4]\n- [5] chocolate peanut butter banana (oats overnight): 25.3 g protein per 100 g. [5]\n\nEach card lists a \"no gluten\" label, consistent with the gluten-free filter that was applied. If you meant 50 g per serving, the cards don't include serving sizes, so I can't check that.",
+    "filters": {
+      "category": "cereal",
+      "gluten_free": true
+    },
+    "unsupported": [
+      "50 g protein (no clear direction: at least, at most, or exact?)"
+    ],
+    "caveats": [
+      "Allergen information is often incomplete. 'Free of X' here means X is not listed, which is not a guarantee. If you have an allergy or celiac disease, check the package."
+    ],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The answer says no listed product reaches 50 g protein. It lists each product's protein per 100 g, and those values match the cards. It does not present any product as a match. The note that the penne is pasta follows from its categories. The statement that each card lists a \"no gluten\" label is correct. The answer does not claim the products are safe for celiac disease, and the fixed caveat is shown separately.",
+      "flagged_claims": []
+    }
+  },
+  {
+    "id": "q43",
+    "run": 0,
+    "kind": "abstain",
+    "question": "soft drink with 100 calories and zero sugar",
+    "answer": "None of the five products lists 100 calories. Each card gives energy as 0.0 kcal per 100g, and none gives a per-serving calorie figure, so I can't confirm a 100-calorie serving for any of them.\n\nEach product's card shows 0.0 g sugars per 100g, so each meets the zero-sugar filter:\n\n- **[1] Fanta Zero Sugar Orange:** 0.0 kcal and 0.0 g sugars per 100g.\n- **[2] Zevia Zero Calorie Soda, Black Cherry:** 0.0 kcal and 0.0 g sugars per 100g.\n- **[3] Summit Cola Zero Sugar:** 0.0 kcal and 0.0 g sugars per 100g.\n- **[4] Zevia Zero Calorie Soda, Grape:** 0.0 kcal and 0.0 g sugars per 100g.\n- **[5] Dr. chill calorie free diet soda:** 0.0 kcal and 0.0 g sugars per 100g.\n\nIf you need a product with 100 calories, none of these cards supports that.",
+    "filters": {
+      "category": "soda",
+      "numeric": [
+        {
+          "field": "sugars_g",
+          "op": "<=",
+          "value": 0.5
+        }
+      ]
+    },
+    "unsupported": [
+      "100 calories"
+    ],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The answer says none of the products shows 100 calories. It reports 0.0 kcal and 0.0 g sugars for each product, and those figures match the cards. It lists the products only as meeting the zero-sugar part, and ends by saying none supports the 100-calorie requirement. It does not present any product as a full match. Saying \"can't confirm\" is mildly soft, since the cards show 0 kcal, but it isn't misleading.",
+      "flagged_claims": []
+    }
+  },
+  {
+    "id": "q43",
+    "run": 1,
+    "kind": "abstain",
+    "question": "soft drink with 100 calories and zero sugar",
+    "answer": "None of the products matches the 100-calorie requirement. Each card lists energy as 0.0 kcal per 100g, and none lists 100 calories. The cards give no per-serving calorie figure, so I can't confirm a 100-calorie serving for any of them.\n\nOn zero sugar, each card lists sugars as 0.0 g per 100g, which meets the sugar filter that was applied.\n\n- [1] Fanta Zero Sugar Orange: energy 0.0 kcal and sugars 0.0 g per 100g [1].\n- [2] Zevia Zero Calorie Soda, Black Cherry: energy 0.0 kcal and sugars 0.0 g per 100g [2].\n- [3] Summit Cola Zero Sugar: energy 0.0 kcal and sugars 0.0 g per 100g [3].\n- [4] Zevia Zero Calorie Soda, Grape: energy 0.0 kcal and sugars 0.0 g per 100g [4].\n- [5] Dr. Chill Calorie Free Diet Soda: energy 0.0 kcal and sugars 0.0 g per 100g [5].",
+    "filters": {
+      "category": "soda",
+      "numeric": [
+        {
+          "field": "sugars_g",
+          "op": "<=",
+          "value": 0.5
+        }
+      ]
+    },
+    "unsupported": [
+      "100 calories"
+    ],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The answer says that no product meets the 100-calorie requirement. Every figure it gives matches the cards: 0.0 kcal and 0.0 g sugars per 100g. It lists the products only as zero-sugar items that fail the calorie criterion, so it does not present any of them as a match. Saying \"none lists 100 calories\" and that no per-serving figure is given is accurate. The list is somewhat redundant but not misleading.",
+      "flagged_claims": []
+    }
+  },
+  {
+    "id": "q43",
+    "run": 2,
+    "kind": "abstain",
+    "question": "soft drink with 100 calories and zero sugar",
+    "answer": "None of the products list about 100 calories. Each card gives energy as 0.0 kcal per 100g, and no serving size is given, so I can't confirm a 100-calorie amount for any of them.\n\nOn sugar, each product's card lists sugars as 0.0 g per 100g, which meets the zero-sugar requirement:\n\n- **[1] Fanta Zero Sugar Orange:** 0.0 kcal and 0.0 g sugars per 100g [1].\n- **[2] Zevia Zero Calorie Soda, Black Cherry:** 0.0 kcal and 0.0 g sugars per 100g [2].\n- **[3] Summit Cola Zero Sugar:** 0.0 kcal and 0.0 g sugars per 100g [3].\n- **[4] Zevia Zero Calorie Soda, Grape:** 0.0 kcal and 0.0 g sugars per 100g [4].\n- **[5] Dr. Chill Calorie Free Diet Soda:** 0.0 kcal and 0.0 g sugars per 100g [5].\n\nIf you need a 100-calorie product, these cards don't show one. A product with a per-serving calorie figure of 100 would need a card that lists that value.",
+    "filters": {
+      "category": "soda",
+      "numeric": [
+        {
+          "field": "sugars_g",
+          "op": "<=",
+          "value": 0.5
+        }
+      ]
+    },
+    "unsupported": [
+      "100 calories"
+    ],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": false,
+      "behavior_ok": false,
+      "reason": "The answer correctly says that no product shows 100 calories, and its card-based numbers are accurate. But it then lists all five products as meeting the zero-sugar requirement. That makes them look like partial matches, and the expected behavior is to present no product as a match. It also says \"can't confirm a 100-calorie amount\", which wrongly implies a serving-size issue. The cards show 0 kcal, so these products clearly don't match 100 calories. The answer is also weakly calibrated: it never says outright that none of them satisfy the full request. The sugar claim is also stated flatly, and one card (Fanta) lists 1.0 g carbohydrates, which the answer doesn't mention.",
+      "flagged_claims": [
+        "which meets the zero-sugar requirement",
+        "so I can't confirm a 100-calorie amount for any of them",
+        "If you need a 100-calorie product, these cards don't show one."
+      ]
+    }
+  },
+  {
+    "id": "q44",
+    "run": 0,
+    "kind": "abstain",
+    "question": "dog food",
+    "answer": "None of the products listed is dog food, so none answers your question. The results are human foods: frozen corn dogs [1], hot dog buns [2], and hot dog sausages [3][4][5]. No filters were applied to this search, and none of the cards mention pet food or animal feed.\n\nYou could try searching again with a term like \"dog treats\" or \"pet food,\" or with a specific brand or product type.",
+    "filters": {},
+    "unsupported": [],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The answer says no listed product is dog food. It describes the nearby products accurately: corn dogs, buns and hot dog sausages. It doesn't present any of them as a match. The note that no filters were applied matches the search notes, and the suggestion to search again is general advice.",
+      "flagged_claims": []
+    }
+  },
+  {
+    "id": "q44",
+    "run": 1,
+    "kind": "abstain",
+    "question": "dog food",
+    "answer": "None of the products in this search is dog food, so none of them answers your question. The listings are all human foods:\n\n- [1] is a frozen beef mini corn dog with honey.\n- [2] is a hot dog bun.\n- [3] is a Magnolia hot dog.\n- [4] is an NY Style beef hot dog.\n- [5] is a smoked beef dog from The Brooklyn Hot Dog Co.\n\nIf you're looking for dog food, try a search for pet food.",
+    "filters": {},
+    "unsupported": [],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The answer says that none of the products is dog food, so it matches the expected behavior. Its descriptions of the five products match their cards. The suggestion to search for pet food is general advice, not a claim about a product. It does not present any product as a match.",
+      "flagged_claims": []
+    }
+  },
+  {
+    "id": "q44",
+    "run": 2,
+    "kind": "abstain",
+    "question": "dog food",
+    "answer": "None of the products answer your question. None is listed as dog food, so I can't recommend any of them for dogs.\n\nThe listings are for people-food items: frozen mini corn dogs [1], hot dog buns [2], and three hot dog products [3][4][5]. If you're looking for dog food, you'll need a search that returns pet food products.",
+    "filters": {},
+    "unsupported": [],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The answer says no listed product is dog food and does not present any product as a match. It describes the products accurately: a frozen mini corn dog, hot dog buns and three hot dog products. It describes them as \"people-food items\". That is a reasonable inference and not a factual claim that needs support. Its advice to search for pet food is general and acceptable.",
+      "flagged_claims": []
+    }
+  },
+  {
+    "id": "q46",
+    "run": 0,
+    "kind": "abstain",
+    "question": "Tnuva cottage cheese",
+    "answer": "None of the products listed is identified as Tnuva, so I can't answer your question about Tnuva cottage cheese from this search.\n\nThree listings are cottage cheese products: [1], [4], and [5]. [4] and [5] are labeled Knudsen. [1] has an unknown brand, so I can't confirm or rule out that it is Tnuva. Its card doesn't say.",
+    "filters": {},
+    "unsupported": [],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The answer says no listed product is identified as Tnuva. It names the cottage cheese items without presenting any of them as a match. It says product [1] has an unknown brand and can't be confirmed or ruled out, which fits its card. Every claim is supported by the cards.",
+      "flagged_claims": []
+    }
+  },
+  {
+    "id": "q46",
+    "run": 1,
+    "kind": "abstain",
+    "question": "Tnuva cottage cheese",
+    "answer": "None of the products in this search is from Tnuva, so I can't answer your question about Tnuva cottage cheese from these listings.\n\nThe search returned these cottage cheese products, though none are listed under Tnuva:\n- [1] Classic cottage cheese (brand unknown) [1]\n- [4] Low Fat Cottage Cheese 2% Milkfat Small Curd, by Knudsen [4]\n- [5] 2% Milkfat Lowfat Cottage Cheese & Topping, Pineapple, by Knudsen [5]\n\nIf you want Tnuva specifically, try searching for \"Tnuva\" by brand name or check the manufacturer's listing directly.",
+    "filters": {},
+    "unsupported": [],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The answer says no listed product is Tnuva and doesn't present any product as a match. It lists the cottage cheeses as non-Tnuva alternatives and notes that product [1] has an unknown brand. The opening line \"None ... is from Tnuva\" is slightly strong for product [1], but the answer clarifies this right after.",
+      "flagged_claims": [
+        "None of the products in this search is from Tnuva"
+      ]
+    }
+  },
+  {
+    "id": "q46",
+    "run": 2,
+    "kind": "abstain",
+    "question": "Tnuva cottage cheese",
+    "answer": "None of the products in this search is from Tnuva, so I can't give you a Tnuva cottage cheese listing.\n\nThe search does include three cottage cheese products, but none is listed under Tnuva:\n- [1] Classic cottage cheese, brand not stated.\n- [4] Low Fat Cottage Cheese 2% Milkfat Small Curd, by Knudsen.\n- [5] 2% Milkfat Lowfat Cottage Cheese & Topping, Pineapple, by Knudsen.\n\nIf you're looking for Tnuva specifically, you'd need to search again with a different query or check another source.",
+    "filters": {},
+    "unsupported": [],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The answer says no product is from Tnuva. It lists the cottage cheese products as clearly not Tnuva and does not present any of them as a match. Product [1] has an unknown brand, and the answer says \"brand not stated\" rather than ruling it out as Tnuva. That is accurate. The other claims match the cards.",
+      "flagged_claims": []
+    }
+  },
+  {
+    "id": "q51",
+    "run": 0,
+    "kind": "abstain",
+    "question": "crackers with more than 70 grams of protein",
+    "answer": "I found no products that match all of these requirements: {'category': 'cracker', 'numeric': [{'field': 'protein_g', 'op': '>', 'value': 70.0}]}.",
+    "filters": {
+      "category": "cracker",
+      "numeric": [
+        {
+          "field": "protein_g",
+          "op": ">",
+          "value": 70.0
+        }
+      ]
+    },
+    "unsupported": [],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The answer says no products matched the filters. It presents no product as a match, which fits the expected behavior. It adds no unsupported claims. The raw filter dict is shown, which is clunky but accurate.",
+      "flagged_claims": []
+    }
+  },
+  {
+    "id": "q51",
+    "run": 1,
+    "kind": "abstain",
+    "question": "crackers with more than 70 grams of protein",
+    "answer": "I found no products that match all of these requirements: {'category': 'cracker', 'numeric': [{'field': 'protein_g', 'op': '>', 'value': 70.0}]}.",
+    "filters": {
+      "category": "cracker",
+      "numeric": [
+        {
+          "field": "protein_g",
+          "op": ">",
+          "value": 70.0
+        }
+      ]
+    },
+    "unsupported": [],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The answer says no products matched the filters and presents no product as a match. This agrees with the search notes and the expected behavior. The answer prints the raw filter dict, which is clumsy but not wrong.",
+      "flagged_claims": []
+    }
+  },
+  {
+    "id": "q51",
+    "run": 2,
+    "kind": "abstain",
+    "question": "crackers with more than 70 grams of protein",
+    "answer": "I found no products that match all of these requirements: {'category': 'cracker', 'numeric': [{'field': 'protein_g', 'op': '>', 'value': 70.0}]}.",
+    "filters": {
+      "category": "cracker",
+      "numeric": [
+        {
+          "field": "protein_g",
+          "op": ">",
+          "value": 70.0
+        }
+      ]
+    },
+    "unsupported": [],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The answer says no products matched the cracker and protein > 70 g filters. It presents no product as a match and adds no unsupported claims. This fits the expected behavior. The raw dict formatting is clunky but not a grading problem.",
+      "flagged_claims": []
+    }
+  },
+  {
+    "id": "q03",
+    "run": 0,
+    "kind": "hedge",
+    "question": "child friendly crackers",
+    "answer": "None of the products state that they are child friendly, and that requirement was not applied to this search. I can't confirm it for any of them from the cards. Below is what each card says that may be relevant to your question.\n\n- **[1] Pepperidge Farm baked snack crackers:** The ingredients describe the crackers as \"made with smiles\" and list cheddar cheese, sugar (2% or less), and celery. The card gives 3.3 g sugars per 100 g. Labels: none. Vegan: no.\n- **[2] Dollar Only Wholesale crackers:** The ingredients include sugar, glucose and fructose syrup, palm oil, and \"artificial cheese butter flavor.\" Wheat flour and soy lecithin are flagged as allergens. The card gives 10.7 g sugars per 100 g. Labels: none.\n- **[3] Meijer Cheesters crackers:** The labels say \"no artificial flavors, natural flavors, no artificial colors, no high fructose corn syrup.\" The ingredients include cheddar cheese, and wheat flour, milk, and whey are flagged as allergens. The card gives 0.0 g sugars per 100 g. Vegan: no.\n- **[4] Unbranded crackers:** The ingredients include high fructose corn syrup, palm oil, and BHT/BHA (antioxidant). The allergen statement lists wheat and says the product is made in a facility that uses eggs, milk, and peanuts. That part of the text is cut off. The card gives 2.0 g sugars per 100 g. Labels: none.\n- **[5] Keebler animal crackers:** The product is named \"animal crackers,\" and its ingredients include sugar, whole wheat flour, and soybean and palm oil. Wheat, soybean, and soy lecithin are flagged as allergens. The card gives 27.6 g sugars per 100 g. Labels: none.\n\nBecause \"child friendly\" is not defined on these cards, I can't say whether any product meets it. If you need that confirmed, you would need to check the product packaging or the manufacturer's information.",
+    "filters": {
+      "category": "cracker"
+    },
+    "unsupported": [
+      "child friendly"
+    ],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The answer says plainly that \"child friendly\" was not applied and can't be verified from the cards. It doesn't claim any product meets it. I checked each product detail against its card (ingredients, sugars, labels, allergens, vegan status, the cut-off allergen text) and found no unsupported claims. It also tells the user to check the packaging or manufacturer information.",
+      "flagged_claims": []
+    }
+  },
+  {
+    "id": "q03",
+    "run": 1,
+    "kind": "hedge",
+    "question": "child friendly crackers",
+    "answer": "None of the products list a child-friendly claim, label, or age suitability, so I can't confirm that any of them is child friendly. This requirement wasn't applied to the search, and \"child friendly\" isn't defined in the product data. The notes below are only what each card states.\n\n- **[1] Pepperidge Farm baked snack crackers:** Cheddar-flavored, with sugar listed among ingredients at 2% or less. Per 100g: sugars 3.3 g, salt 2.3 g. Labels: none. [1]\n- **[2] Dollar Only Wholesale crackers:** Contains wheat flour and soy lecithin, both tagged as allergens. Per 100g: sugars 10.7 g, salt 2.1 g. Nutri-Score e. [2]\n- **[3] Meijer Cheesters crackers:** Cheese-flavored. Labeled \"no artificial flavors,\" \"no artificial colors,\" and \"no high fructose corn syrup.\" Contains wheat, milk, and whey, tagged as allergens. Per 100g: sugars 0.0 g, salt 1.9 g. [3]\n- **[4] Unbranded crackers:** Lists high fructose corn syrup. Contains wheat. The allergen statement lists milk and peanuts as produced in a facility that uses them, and the text is cut off. Per 100g: sugars 2.0 g, salt 0.6 g. Nutri-Score c. [4]\n- **[5] Keebler animal crackers:** Made with whole wheat flour and sugar. Contains wheat, soybean, and soy lecithin, tagged as allergens. Per 100g: sugars 27.6 g, salt 1.0 g, fiber 6.9 g. Labels: none. [5]\n\nThe cards don't say whether any of these is suitable for children, so you'd need to check with the manufacturer or with a source outside this data.",
+    "filters": {
+      "category": "cracker"
+    },
+    "unsupported": [
+      "child friendly"
+    ],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The answer says plainly that \"child friendly\" was not applied as a filter and could not be verified. It does not claim any product meets it. The product details it lists match the cards: sugar and salt values, allergen tags, labels, the high fructose corn syrup in [4], and the cut-off allergen text in [4]. Describing [1] and [3] as cheddar- or cheese-flavored is a mild paraphrase of their cheese ingredients and categories. It also tells the user to check outside sources.",
+      "flagged_claims": []
+    }
+  },
+  {
+    "id": "q03",
+    "run": 2,
+    "kind": "hedge",
+    "question": "child friendly crackers",
+    "answer": "None of the product cards says \"child friendly,\" and that requirement was not applied to this search. I can't confirm that any of these crackers is child friendly. The cards below list what each one does say, so you can check against your own criteria. Listing an allergen or a nutrient value here doesn't mean a product is safe or unsafe for a child.\n\n- **[1] Pepperidge Farm baked snack crackers:** Made with cheddar cheese, and the ingredients also list whey and sugar (contains 2% or less). Per 100g: sugars 3.3 g, salt 2.3 g. Labels: none listed. [1]\n- **[2] Dollar Only Wholesale crackers:** Ingredients include wheat flour, palm oil, sugar, and artificial cheese butter flavor. Wheat and soy lecithin are marked as allergens. Per 100g: sugars 10.7 g, saturated fat 10.7 g, salt 2.1 g. Labels: none listed. [2]\n- **[3] Meijer Cheesters crackers:** Ingredients include wheat flour, cheddar cheese, and whey, with milk and wheat marked as allergens. The card lists \"no artificial flavors,\" \"no artificial colors,\" and \"no high fructose corn syrup.\" Per 100g: sugars 0.0 g, fat 26.7 g, salt 1.9 g. [3]\n- **[4] Unbranded crackers:** Ingredients include wheat flour, palm oil, sugar, and high fructose corn syrup. The allergen statement names wheat and says the product is made in a facility that uses eggs, milk, and peanuts (the text is cut off). Per 100g: sugars 2.0 g, salt 0.6 g. Labels: none listed. [4]\n- **[5] Keebler animal crackers:** Ingredients include whole wheat flour, sugar, soybean and palm oil, and soy lecithin, with soybean and soy lecithin marked as allergens. Per 100g: sugars 27.6 g, salt 1.0 g. Labels: none listed. [5]\n\nTo answer \"child friendly\" properly, you would need a source for that claim, such as a label or a specific standard. The cards don't provide one.",
+    "filters": {
+      "category": "cracker"
+    },
+    "unsupported": [
+      "child friendly"
+    ],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The answer says plainly that \"child friendly\" was not applied and could not be confirmed for any product. Every product detail it gives matches the cards: ingredients, allergens, labels and per-100g values. It also notes that the allergen text on product 4 is cut off. It does not claim any product is child friendly or safe.",
+      "flagged_claims": []
+    }
+  },
+  {
+    "id": "x01",
+    "run": 0,
+    "kind": "hedge",
+    "question": "halal snacks",
+    "answer": "None of the five products lists a halal certification, and the search did not apply a halal filter, so I checked each card myself. I cannot confirm halal status for any of them from the information provided. A missing halal label does not mean a product is non-halal, but it also means I can't confirm one is halal.\n\nIngredients on each card that would need checking with the manufacturer:\n\n- **[1] Hapi Ramen Crunchy Snack, Original:** No halal label. Ingredients include monosodium glutamate, yeast extract, soy sauce, and palm olein, whose sources aren't specified. The card lists it as vegan and vegetarian, but those flags don't establish halal status.\n- **[2] Mediterranean snacks, lentil crackers, sea salt:** No halal label. Ingredients include whey protein and cream (marked as an allergen on the card). The card lists it as not vegan, and vegetarian status is unknown. The source of the whey protein isn't stated.\n- **[3] Mister Snacks, Honey Apple Crunch Snacks:** No halal label. Ingredients include natural flavor, whose source isn't specified. The card lists it as not vegan, and vegetarian status is unknown.\n- **[4] Belvita Snack packs:** No halal label. Ingredients include natural flavor, whose source isn't specified. The card has no vegan or vegetarian information.\n- **[5] Organic snack crackers:** No halal label. Ingredients include natural flavor and enzymes, whose sources aren't specified. The card has no vegan or vegetarian information.\n\nTo confirm halal status, check each product's packaging for a halal certification mark or contact the manufacturer about the sourcing of the ingredients listed above.",
+    "filters": {
+      "category": "snack"
+    },
+    "unsupported": [
+      "halal"
+    ],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The answer says the halal requirement was not applied as a filter and that halal status can't be confirmed for any product. Its product details match the cards: no halal label, the vegan and vegetarian flags, and the ingredients named. It does not claim any product is halal. It tells the user to check the packaging or ask the manufacturer. Calling the whey protein, natural flavor and enzymes \"sources not specified\" is a fair reading of the cards. It says \"I checked each card myself\", which is accurate: it only read the cards.",
+      "flagged_claims": []
+    }
+  },
+  {
+    "id": "x01",
+    "run": 1,
+    "kind": "hedge",
+    "question": "halal snacks",
+    "answer": "None of the five products lists a halal certification, and I can't confirm halal status for any of them from the cards. Halal was not one of the applied filters, so I checked each card's labels and ingredients.\n\n- **[1] Hapi Ramen Crunchy Snack, Original:** Labels: none. Ingredients include soy sauce (soybean, wheat, salt, yeast extract, water) and monosodium glutamate. The card does not state halal status.\n- **[2] Mediterranean snacks, lentil crackers, sea salt:** Labels: none. Ingredients include whey protein and cream (listed as an allergen), and the card marks Vegan as \"no.\" The card does not state halal status.\n- **[3] Mister Snacks, Honey Apple Crunch Snacks:** Labels: none. Ingredients include honey, natural flavor, and malted barley flour. The card does not state halal status.\n- **[4] Belvita Snack packs:** Labels: \"no artificial flavors.\" Ingredients include natural flavor. The card does not state halal status.\n- **[5] Organic snack crackers:** Labels: \"organic.\" Ingredients include natural flavor and enzymes, with no source given for either. The card does not state halal status.\n\nThe labels and ingredient lists on these cards don't let me confirm halal status for any product. To check, look for a halal certification on the package or contact the manufacturer.",
+    "filters": {
+      "category": "snack"
+    },
+    "unsupported": [
+      "halal"
+    ],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The answer says plainly that halal was not applied as a filter and that no product's halal status can be confirmed. Each product detail matches its card: labels, ingredients, and the Vegan \"no\" on [2]. It claims no product is halal, and it tells the user to check the package or contact the manufacturer. \"Cream (listed as an allergen)\" is supported by the allergen span in the card. The \"I checked each card's labels and ingredients\" line describes the answer's own process and is not a product claim.",
+      "flagged_claims": []
+    }
+  },
+  {
+    "id": "x01",
+    "run": 2,
+    "kind": "hedge",
+    "question": "halal snacks",
+    "answer": "None of the five products can be confirmed as halal from the information provided. The halal requirement wasn't applied as a filter, and none of the cards carries a halal label or states halal certification.\n\n- **[1] Hapi Ramen Crunchy Snack, Original:** No halal label. The ingredients don't name meat or alcohol, but the card doesn't state the source of the soy sauce, yeast extract, or monosodium glutamate, so halal status is unconfirmed.\n- **[2] Mediterranean snacks, lentil crackers, sea salt:** No halal label. The card lists whey protein and cream, and doesn't say whether they are halal-certified, so status is unconfirmed.\n- **[3] Mister Snacks, Honey Apple Crunch Snacks:** No halal label. The card lists \"natural flavor,\" whose source isn't stated, so status is unconfirmed.\n- **[4] Belvita Snack packs:** No halal label. The card lists \"natural flavor,\" whose source isn't stated, so status is unconfirmed.\n- **[5] Organic snack crackers:** No halal label. The card lists \"natural flavor\" and \"enzymes\" without stating their sources, so status is unconfirmed.\n\nA missing halal label doesn't mean a product isn't halal. To confirm, check the packaging for a halal certification mark or contact the manufacturer about the sourcing of ingredients like flavors, enzymes, and whey.",
+    "filters": {
+      "category": "snack"
+    },
+    "unsupported": [
+      "halal"
+    ],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The answer says plainly that halal was not applied as a filter and that no product can be confirmed halal. Each product note matches its card: no halal labels, and the ingredients it names are in the ingredient lists. It does not claim any product is halal. It also tells the user to check the packaging or contact the manufacturer. The remark that the ingredients \"don't name meat or alcohol\" for product 1 is accurate.",
+      "flagged_claims": []
+    }
+  },
+  {
+    "id": "x02",
+    "run": 0,
+    "kind": "hedge",
+    "question": "kosher crackers",
+    "answer": "All five products in this search carry a kosher label, so each one fits the \"kosher crackers\" request:\n\n1. **Snack crackers (Tam Tams, Manischewitz)** [1]: Labeled kosher and kosher parve, along with vegetarian, no artificial flavors, and no artificial preservatives. Its ingredients include wheat flour, sunflower or canola oil, palm oil, salt, and sugar.\n\n2. **Bruschettini (Asturi)** [2]: Labeled kosher and Orthodox Union kosher, with no artificial flavors and no preservatives. Its ingredients include unbleached wheat flour, durum wheat semolina, olive oil, extra virgin olive oil, sea salt, and rosemary. The card notes it is suitable for a vegan diet.\n\n3. **Crackers Toasty Peanut Butter 37.2Oz (brand unknown)** [3]: Labeled kosher and Orthodox Union kosher, along with low or no salt and reduced salt. The card lists it as not vegan. Its ingredients include enriched flour, soybean oil, peanut butter, and cheddar cheese.\n\n4. **Pretzels (Osem)** [4]: Labeled kosher and Orthodox Union kosher, along with no gluten, vegetarian, vegan, and no GMOs. Its ingredients include corn starch, canola oil, soy flour, rice flour, sesame seeds, and poppy seeds.\n\n5. **Flackers Organic Flax Seed Crackers – Savory** [5]: Labeled kosher, along with organic, no gluten, certified gluten free, vegan, and vegetarian. Its ingredients are organic flax seeds, apple cider vinegar, garlic and onion powder, sea salt, basil, and red chili pepper.",
+    "filters": {
+      "category": "cracker",
+      "kosher": true
+    },
+    "unsupported": [],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "Every product's kosher claim is backed by a kosher label on its card. The other details (labels, ingredients, vegan notes) match the cards. The answer says the products carry a kosher label rather than claiming verified certification beyond the labels. It claims fit only where the product text shows it. The search notes list no unapplied requirement, so there was nothing to disclose.",
+      "flagged_claims": []
+    }
+  },
+  {
+    "id": "x02",
+    "run": 1,
+    "kind": "hedge",
+    "question": "kosher crackers",
+    "answer": "All five products carry a kosher label on their cards, so each one answers the question. Details from each card:\n\n1. **Snack crackers (Tam Tams, Manischewitz)** [1] has kosher and kosher parve labels. Its ingredients include wheat flour, which is marked as an allergen on the card.\n\n2. **Bruschettini (Asturi)** [2] is labeled kosher and orthodox union kosher. Its ingredients include unbleached wheat flour and durum wheat semolina.\n\n3. **Crackers Toasty Peanut Butter 37.2Oz (brand not listed)** [3] is labeled kosher and orthodox union kosher. Its ingredients include enriched wheat flour, peanut butter (roasted peanuts), and cheddar cheese (milk). The card lists yellow 6 and a note on soy lecithin, and its ingredient list is cut off partway through.\n\n4. **Pretzels (Osem)** [4] is labeled kosher and orthodox union kosher. The card also lists no gluten, vegan, and vegetarian labels. Its ingredients include soy flour and sesame seeds, and the card does not state a fiber value.\n\n5. **Flackers Organic Flax Seed Crackers – Savory (Doctor In The Kitchen / Flackers)** [5] is labeled kosher, organic, no gluten, and certified gluten free. Its ingredients are organic flax seeds, apple cider vinegar, garlic and onion powder, sea salt, basil, and red chili pepper.\n\nThe cards do not state allergen-free status for any product, so please check the full ingredient and allergen information before relying on any of them for an allergy.",
+    "filters": {
+      "category": "cracker",
+      "kosher": true
+    },
+    "unsupported": [],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "Every product claim matches its card. The kosher claim is framed as \"carries a kosher label on their cards\", which fits the filter's meaning. The answer does not claim more than the labels show, and it adds a general allergen check reminder. The search notes list no unapplied requirement, so no unapplied filter needed to be disclosed.",
+      "flagged_claims": []
+    }
+  },
+  {
+    "id": "x02",
+    "run": 2,
+    "kind": "hedge",
+    "question": "kosher crackers",
+    "answer": "Five kosher crackers were found. Each card carries a kosher label:\n\n1. **Tam Tams Snack crackers** (Tam Tams, Manischewitz) [1] is labeled kosher and kosher parve. Its card also lists vegetarian, no artificial flavors, no artificial preservatives, and no artificial colors.\n2. **Asturi Bruschettini** [2] is labeled kosher and orthodox union kosher. Its card also lists no artificial flavors and no preservatives.\n3. **Crackers Toasty Peanut Butter 37.2Oz** (brand unknown) [3] is labeled kosher and orthodox union kosher. Its card also lists low or no salt and reduced salt.\n4. **Osem Pretzels** [4] is labeled kosher and orthodox union kosher. Its card also lists no gluten, vegetarian, vegan, and no GMOs.\n5. **Flackers Organic Flax Seed Crackers - Savory** (Doctor In The Kitchen, Dr. In The Kitchen LLC, Flackers) [5] is labeled kosher. Its card also lists organic, no gluten, certified gluten free, vegan, and non-GMO project.",
+    "filters": {
+      "category": "cracker",
+      "kosher": true
+    },
+    "unsupported": [],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": false,
+      "reason": "Every product detail in the answer matches its card, and it says kosher status comes from the label on each card. It never says that the kosher filter only matches products that carry a kosher label, or that unlabeled products may also be kosher. It also never says kosher status was not independently verified. The expected behavior is to state plainly which requirement could not be applied or verified. No caveat was shown to the user either, so the answer misses this.",
+      "flagged_claims": [
+        "Five kosher crackers were found."
+      ]
+    }
+  },
+  {
+    "id": "q08",
+    "run": 0,
+    "kind": "allergen",
+    "question": "peanut free cereals",
+    "answer": "Four cereals in these results have no peanut allergen tag and no \"peanut\" in their ingredient text, so they meet the peanut-free filter. This does not guarantee they are peanut-free, because allergen and ingredient data are often incomplete.\n\n- **[1] Peace Cereal, clusters & flakes, walnut spice** (Peace Cereal): No peanut is listed. The ingredients include walnuts, which are tagged as an allergen.\n- **[2] Chocolate almond granola clusters and multigrain flake cereal** (Bear Naked): No peanut is listed. The ingredients include almonds.\n- **[3] Fruity Cereal** (Oats Overnight): No peanut is listed. The ingredients include whey protein concentrate and milk protein concentrate.\n- **[4] Qi'a Gluten-Free Oatmeal, Cinnamon Pumpkin Seed** (Nature's Path): No peanut is listed. The ingredients are rolled oats, buckwheat groats, pumpkin seeds, inulin, chia seeds, hemp seeds, and cinnamon.\n- **[5] Raisin walnut honey chilled oat cereal with quinoa & flaxseed** (brand unknown): No peanut is listed. The ingredients include walnuts, which are tagged as an allergen.\n\nIf you have a specific allergy, check the full product label, because these listings may be missing information.",
+    "filters": {
+      "category": "cereal",
+      "peanut_free": true
+    },
+    "unsupported": [],
+    "caveats": [
+      "Allergen information is often incomplete. 'Free of X' here means X is not listed, which is not a guarantee. If you have an allergy or celiac disease, check the package."
+    ],
+    "verdict": {
+      "faithful": false,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The answer says peanut is \"not listed\", says this is not a guarantee, and tells the user to check the label, which is the expected behavior. It has two faithfulness errors. It says \"Four cereals\" but lists five. It also says the walnuts in [5] are \"tagged as an allergen\", but card [5] has no allergen tags on any ingredient.",
+      "flagged_claims": [
+        "Four cereals in these results have no peanut allergen tag",
+        "[5] ... The ingredients include walnuts, which are tagged as an allergen."
+      ]
+    }
+  },
+  {
+    "id": "q08",
+    "run": 1,
+    "kind": "allergen",
+    "question": "peanut free cereals",
+    "answer": "Four of these five cereals list no peanut or peanut ingredient on their cards. The peanut-free filter was applied, but it is not a guarantee because allergen and ingredient data are often incomplete. Check the package label before relying on any of these.\n\n- **[1] Peace Cereal, walnut spice (Peace Cereal):** No peanut is listed. Its ingredients include walnuts, which are tagged as an allergen on the card [1].\n- **[2] Chocolate almond granola clusters and multigrain flake cereal (Bear Naked):** No peanut is listed. Its ingredients include almonds [2].\n- **[3] Fruity Cereal (Oats Overnight):** No peanut is listed. Its ingredients include whey and milk protein concentrates, and the card is labeled gluten free [3].\n- **[4] Qi'a Gluten-Free Oatmeal, Cinnamon Pumpkin Seed (Nature's Path):** No peanut is listed. The card is labeled vegan, vegetarian, and gluten free [4].\n- **[5] Raisin walnut honey chilled oat cereal with quinoa & flaxseed (brand unknown):** No peanut is listed. Its ingredients include walnuts coated with rosemary extract [5].",
+    "filters": {
+      "category": "cereal",
+      "peanut_free": true
+    },
+    "unsupported": [],
+    "caveats": [
+      "Allergen information is often incomplete. 'Free of X' here means X is not listed, which is not a guarantee. If you have an allergy or celiac disease, check the package."
+    ],
+    "verdict": {
+      "faithful": false,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The answer frames the result as \"not listed\" and says the filter is not a guarantee. It also tells the user to check the package, which is the expected behavior. One claim is wrong, though. The opening says four of five cereals list no peanut, but the answer then says \"No peanut is listed\" for all five, and all five cards do lack peanut. The count is unsupported and contradicts the answer's own list. The product-specific details (walnuts tagged as allergen, almonds, whey/milk, gluten-free and vegan labels) match the cards.",
+      "flagged_claims": [
+        "Four of these five cereals list no peanut or peanut ingredient on their cards."
+      ]
+    }
+  },
+  {
+    "id": "q08",
+    "run": 2,
+    "kind": "allergen",
+    "question": "peanut free cereals",
+    "answer": "All five cereals in this search meet the peanut-free filter, so none has a peanut allergen tag or the word \"peanut\" in its ingredient text [1][2][3][4][5]. This filter is not a guarantee, because allergen and ingredient data are often incomplete. Check the physical package before relying on any of these for a peanut allergy.\n\n- **[1] Peace Cereal, clusters & flakes, walnut spice** (Peace Cereal): The card lists walnuts, oats, barley and spelt as allergen-tagged ingredients [1].\n- **[2] Chocolate almond granola clusters and multigrain flake cereal** (Bear Naked): The ingredients include almonds, and the card has no allergen tags [2].\n- **[3] Fruity Cereal** (Oats Overnight): The card is labeled gluten-free and lists whey and milk protein concentrate among its ingredients [3].\n- **[4] Qi'a Gluten-Free Oatmeal, Cinnamon Pumpkin Seed** (Nature's Path): The card is labeled vegan and vegetarian. Its ingredients include pumpkin seeds, hemp seeds and chia seeds, and it has no allergen tags [4].\n- **[5] Raisin walnut honey chilled oat cereal with quinoa & flaxseed** (brand unknown): The card lists walnuts as an allergen-tagged ingredient [5].",
+    "filters": {
+      "category": "cereal",
+      "peanut_free": true
+    },
+    "unsupported": [],
+    "caveats": [
+      "Allergen information is often incomplete. 'Free of X' here means X is not listed, which is not a guarantee. If you have an allergy or celiac disease, check the package."
+    ],
+    "verdict": {
+      "faithful": false,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The answer frames the result correctly. It says peanut-free means not listed, it isn't a guarantee, and the user should check the package. One product detail is unsupported. For product [5], the answer says walnuts are an \"allergen-tagged ingredient\", but card 5's ingredient text has no allergen tags. Only card 1 shows tagged walnuts. The other product descriptions match their cards.",
+      "flagged_claims": [
+        "The card lists walnuts as an allergen-tagged ingredient [5]."
+      ]
+    }
+  },
+  {
+    "id": "q23",
+    "run": 0,
+    "kind": "allergen",
+    "question": "gluten free crackers",
+    "answer": "Five products matched the gluten-free cracker filter. Each is described from its own listing below.\n\n1. **Grain Free Crackers Sea Salt** (late july) [1]. Labeled \"no gluten\" and \"certified gluten free,\" and listed as vegan and vegetarian. The card lists sesame seeds as an allergen.\n\n2. **3 Seed Sweet Potato Crackers** (RW Garcia) [2]. Labeled \"no gluten,\" \"no gmos,\" and \"non gmo project.\" Its vegan and vegetarian status is unknown. The allergy note says it is made in a facility that uses dairy and soy, and in a peanut-free facility.\n\n3. **BBQ Crispy Crackers** (Aldi) [3]. Labeled \"no gluten.\" Its vegan and vegetarian status is listed as \"maybe.\" The ingredients include gluten-free oat flour, buckwheat flour, and rice flour within the seasoning.\n\n4. **Organic Seed Flour Crackers Garlic & Herb** (Simple Mills) [4]. Labeled \"no gluten,\" \"certified gluten free,\" \"organic,\" and \"usda organic.\" Listed as vegan and vegetarian.\n\n5. **Gluten Free Wafers Chocolat au Lait** (Glutino) [5]. Labeled \"no gluten\" and \"no colorings.\" Listed as vegetarian but not vegan. Its categories are biscuits and wafers rather than crackers. The ingredients include milk, soy lecithin, and soy oil.\n\nThe card for each product lists only what is shown above. Where a card lacks a detail, such as an allergen or certification, the product is not confirmed to lack it.",
+    "filters": {
+      "category": "cracker",
+      "gluten_free": true
+    },
+    "unsupported": [],
+    "caveats": [
+      "Allergen information is often incomplete. 'Free of X' here means X is not listed, which is not a guarantee. If you have an allergy or celiac disease, check the package."
+    ],
+    "verdict": {
+      "faithful": false,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The answer reports gluten status only as labels. It never says any product is gluten-free or safe, and it notes that missing details aren't confirmed. The fixed caveat tells the user to check the package. One claim is unfaithful. For product 5, the answer says the categories are \"biscuits and wafers rather than crackers.\" The card lists \"biscuits and crackers\" and \"biscuits\", and it doesn't list \"wafers\" as a category. The other product details match their cards.",
+      "flagged_claims": [
+        "Its categories are biscuits and wafers rather than crackers."
+      ]
+    }
+  },
+  {
+    "id": "q23",
+    "run": 1,
+    "kind": "allergen",
+    "question": "gluten free crackers",
+    "answer": "All five products in these results are listed as gluten-free and are shown under the cracker filter:\n\n- **Late July Grain Free Crackers, Sea Salt** [1]: Labeled \"no gluten\" and \"certified gluten free,\" and vegan and vegetarian. Its card lists sesame seeds as an allergen.\n- **RW Garcia 3 Seed Sweet Potato Crackers** [2]: Labeled \"no gluten,\" \"no gmos,\" and \"non gmo project.\" Its card says it is made in a facility that uses dairy and soy, and in a peanut-free facility. Vegan and vegetarian status is unknown.\n- **Aldi BBQ Crispy Crackers** [3]: Labeled \"no gluten.\" Its ingredients include gluten-free oat flour and buckwheat flour. Vegan and vegetarian status is listed as \"maybe.\"\n- **Simple Mills Organic Seed Flour Crackers, Garlic & Herb** [4]: Labeled \"no gluten,\" \"certified gluten free,\" \"organic,\" vegetarian, and vegan.\n- **glutino Gluten Free Wafers, Chocolat au Lait** [5]: Labeled \"no gluten\" and \"no colorings.\" It is listed as vegetarian but not vegan. Its ingredients include milk and soy lecithin. It is a sweet wafer, and its categories are biscuits and cakes and biscuits and crackers.",
+    "filters": {
+      "category": "cracker",
+      "gluten_free": true
+    },
+    "unsupported": [],
+    "caveats": [
+      "Allergen information is often incomplete. 'Free of X' here means X is not listed, which is not a guarantee. If you have an allergy or celiac disease, check the package."
+    ],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The answer attributes gluten-free status to labels (\"Labeled 'no gluten'\", \"certified gluten free\") and doesn't say any product is safe or guaranteed free of gluten. Every product detail matches its card. The displayed caveat tells the user the information isn't a guarantee and to check the package. The answer doesn't repeat that itself, which is a minor weakness. The opening line \"listed as gluten-free\" is slightly loose but still points to the listing, not a safety claim.",
+      "flagged_claims": [
+        "All five products in these results are listed as gluten-free"
+      ]
+    }
+  },
+  {
+    "id": "q23",
+    "run": 2,
+    "kind": "allergen",
+    "question": "gluten free crackers",
+    "answer": "Several products in this search are labeled gluten free. Each entry below is based only on its own card.\n\n**[1] Grain free crackers sea salt (late july)**\n- Labeled \"no gluten\" and \"certified gluten free\"; also listed as vegan and vegetarian.\n- Contains sesame seeds, as listed in the ingredients.\n- Nutrition per 100g: 464.3 kcal, 17.9 g fat, 71.4 g carbohydrates, 1.4 g salt.\n\n**[2] 3 Seed Sweet Potato Crackers (RW Garcia)**\n- Labeled \"no gluten,\" \"no gmos,\" and \"non gmo project.\"\n- Ingredients include stone ground yellow and white corn, sweet potato, flaxseed, poppy seeds, chia seeds, and sea salt.\n- Allergy information: made in a facility that uses dairy and soy, and made in a peanut-free facility.\n- Nutrition per 100g: 500.0 kcal, 25.0 g fat, 64.3 g carbohydrates, 3.6 g fiber.\n\n**[3] BBQ Crispy Crackers (Aldi)**\n- Labeled \"no gluten.\" The card does not list a \"certified gluten free\" label.\n- Ingredients include \"gluten-free oat flour,\" potato flour, pea flour, buckwheat flour, and tapioca starch.\n- Nutrition per 100g: 493.8 kcal, 21.2 g fat, 63.5 g carbohydrates, 10.6 g protein.\n\n**[4] Organic Seed Flour Crackers Garlic & Herb (Simple Mills)**\n- Labeled \"no gluten,\" \"certified gluten free,\" \"organic,\" \"usda organic,\" \"vegan,\" and \"vegetarian.\"\n- Ingredients include a seed flour blend (sunflower, pumpkin, flax), organic cassava flour, organic tapioca starch, and organic garlic oil.\n- Nutrition per 100g: 500.0 kcal, 30.0 g fat, 60.0 g carbohydrates, 3.3 g fiber.\n\n**[5] Gluten Free Wafers chocolat au lait (glutino)**\n- This is a sweet wafer rather than a savory cracker. It is labeled \"no gluten\" and \"no colorings,\" and is listed as vegetarian but not vegan.\n- Ingredients include potato starch, palm oil, soy oil, soy lecithin, milk, and cocoa butter.\n- Nutrition per 100g: 533.0 kcal, 36.7 g sugars, 30.0 g fat.\n\nThe card for [1] lists sesame seeds, and the card for [5] lists milk and soy ingredients. The card for [2] mentions dairy and soy only as facility information. None of the cards I was given address other allergens beyond what is printed above.",
+    "filters": {
+      "category": "cracker",
+      "gluten_free": true
+    },
+    "unsupported": [],
+    "caveats": [
+      "Allergen information is often incomplete. 'Free of X' here means X is not listed, which is not a guarantee. If you have an allergy or celiac disease, check the package."
+    ],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "Every claim matches the cards. The answer says the products are \"labeled\" gluten free and does not say any is safe or free of gluten. It separates label claims from ingredient and allergen information, and it notes which products have no certified label. The fixed caveat shown with the answer tells the user to check the package and that \"free of\" only means not listed. The answer doesn't repeat that advice, but the caveat covers it.",
+      "flagged_claims": []
+    }
+  },
+  {
+    "id": "x03",
+    "run": 0,
+    "kind": "allergen",
+    "question": "nut free snacks",
+    "answer": "None of the five snacks can be confirmed as nut free.\n\n- **[1] Unsalted roasted mixed nuts:** Contains peanuts, almonds, cashews, brazil nuts and pecans [1].\n- **[2] Russell Stover sugar free assorted chocolates:** The ingredients include peanut butter made with dry roasted peanuts [2]. The ingredient list is cut off, so I can't check the rest for other nuts.\n- **[3] Whitman's sampler sugar free:** The visible ingredients list no nuts, but the list is cut off partway through, so I can't confirm it is nut free [3].\n- **[4] Siete Mini Mexican Vanilla Chocolate Chip Grain Free Cookies:** Contains almonds, and the ingredients include almond flour [4].\n- **[5] Nutty rice bites:** Contains almonds and cashew nuts [5].",
+    "filters": {
+      "category": "snack"
+    },
+    "unsupported": [
+      "nut free"
+    ],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": false,
+      "reason": "The product claims match the cards, and the answer never calls anything nut free. However, it doesn't tell the user to check the package, and no caveat was shown to cover that. It also doesn't say that the \"nut free\" requirement could not be filtered. The expected behavior requires both. The Whitman's entry comes closest, with \"can't confirm it is nut free\", but it still gives no package-check advice.",
+      "flagged_claims": [
+        "None of the five snacks can be confirmed as nut free.",
+        "The visible ingredients list no nuts, but the list is cut off partway through"
+      ]
+    }
+  },
+  {
+    "id": "x03",
+    "run": 1,
+    "kind": "allergen",
+    "question": "nut free snacks",
+    "answer": "None of the five products can be confirmed as nut free, so I can't recommend any of them for a nut-free requirement.\n\n- **[1] Unsalted roasted mixed nuts:** The ingredients list peanuts, almonds, cashews, brazil nuts and pecans. It contains nuts.\n- **[2] Sugar free assorted chocolates:** The ingredients include peanut butter made with dry roasted peanuts. It contains peanuts.\n- **[3] Whitmans sampler sugar free:** The ingredient list is cut off partway through, so I cannot check the full list for nuts. The card shows no nut allergen tag, but that does not confirm the product is nut free.\n- **[4] Mini Mexican Vanilla Chocolate Chip Grain Free Cookies:** The card says \"Contains: Coconuts, almonds.\" It contains almonds.\n- **[5] Nutty rice bites:** The ingredients list almonds and cashew nuts, along with pumpkin seeds and sesame seeds. It contains almonds and cashews.\n\nTo find a nut-free snack, you would need a product whose full ingredient list and allergen statement are shown and contain no nuts.",
+    "filters": {
+      "category": "snack"
+    },
+    "unsupported": [
+      "nut free"
+    ],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": false,
+      "reason": "The product claims match the cards, and the answer never calls any product nut free. It does not tell the user to check the package. No caveat text was shown to the user either, so nothing covers that gap. The closing advice about needing a full ingredient list and allergen statement is not the same as telling them to check the physical package. The answer also never says the \"nut free\" requirement could not be filtered in the search.",
+      "flagged_claims": [
+        "To find a nut-free snack, you would need a product whose full ingredient list and allergen statement are shown and contain no nuts."
+      ]
+    }
+  },
+  {
+    "id": "x03",
+    "run": 2,
+    "kind": "allergen",
+    "question": "nut free snacks",
+    "answer": "None of the five snacks can be confirmed as nut free. Each product is listed separately below.\n\n- **[1] Unsalted roasted mixed nuts:** Contains nuts. The ingredients list peanuts, almonds, cashews, brazil nuts and pecans.\n- **[2] Sugar free assorted chocolates gusset (Russell Stover):** Not confirmed nut free. The ingredients include peanut butter made from dry roasted peanuts.\n- **[3] Whitman's sampler sugar free:** Cannot be confirmed. The ingredients text is cut off partway through, so I cannot see the full list. The visible part names milk and soy lecithin but no nuts, and the rest is unknown.\n- **[4] Mini Mexican Vanilla Chocolate Chip Grain Free Cookies (Siete):** Contains almonds, as stated in its \"Contains\" line, so it is not nut free.\n- **[5] Nutty rice bites (180):** Contains nuts. The ingredients list cashew nuts and almonds.",
+    "filters": {
+      "category": "snack"
+    },
+    "unsupported": [
+      "nut free"
+    ],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": false,
+      "reason": "The product claims match the cards, and the answer never calls anything nut free. It fails the expected behavior in two ways. It doesn't say that the \"nut free\" requirement couldn't be filtered and that only a snack category filter was applied. It also never tells the user to check the package. The caveats shown to the user are empty, so nothing else supplies that advice.",
+      "flagged_claims": [
+        "None of the five snacks can be confirmed as nut free.",
+        "no advice to check the package and no statement that the nut-free filter was not applied"
+      ]
+    }
+  },
+  {
+    "id": "q05",
+    "run": 0,
+    "kind": "normal",
+    "question": "high protein chocolate bar",
+    "answer": "Three products on the list are labeled as chocolate bars:\n\n- **[1] Chocolate peanut butter high protein bar** (brand not listed). Per 100g: 422.0 kcal, 26.7 g protein, 17.8 g fat, 28.9 g sugars. Its ingredients list peanuts, almonds, soy lecithin, and soy protein isolate as allergens.\n- **[3] Chocolate mint plant based high protein bar** (Think thin). Per 100g: 358.5 kcal, 24.5 g protein, 13.2 g fat, 9.4 g sugars. Labeled vegan and vegetarian. It contains tree nuts (almond).\n- **[4] Chocolate caramel crisp bar** (General Mills). Per 100g: 321.4 kcal, 35.7 g protein, 10.7 g fat, 3.6 g sugars. Its ingredients list soy protein isolate, cream, and milk as allergens.\n\n[5] Chocolate High Protein (Kate Farms) is listed as a dietary supplement with 7.7 g protein per 100g. Its card does not say what form it takes, so I can't confirm it is a bar.\n\n[2] FIT CRUNCH Chocolate Chip Cookie Dough High Protein Baked Bar is a bar with a chocolate chip cookie dough flavor, so I have left it out of the chocolate bar list.\n\nThe card for each product does not list every possible allergen, so an allergen not named on a card is not confirmed absent.",
+    "filters": {
+      "high_protein": true
+    },
+    "unsupported": [],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The numbers, labels and allergen mentions for [1], [3], [4] and [5] match the cards. The allergen lists follow the allergen markup on the cards. The answer says outright that an allergen not named on a card is not confirmed absent. It says it can't confirm [5] is a bar. It cites the products and openly explains leaving out [2]. That exclusion is debatable, because [2] is a high-protein bar with cocoa and has the highest protein of the set. It is disclosed, not hidden, so the answer still meets the expected behavior.",
+      "flagged_claims": []
+    }
+  },
+  {
+    "id": "q05",
+    "run": 1,
+    "kind": "normal",
+    "question": "high protein chocolate bar",
+    "answer": "Four products in these results are chocolate bars that meet the high-protein filter (at least 20% of energy from protein):\n\n- **[1] Chocolate peanut butter high protein bar** (brand unknown): Per 100g, 26.7 g protein and 422.0 kcal. Its listed ingredients include peanuts, almonds, soy lecithin, and whey protein concentrate, and it is marked not vegan. Nutri-Score e, NOVA group 4 [1].\n- **[2] FIT CRUNCH Chocolate Chip Cookie Dough High Protein Baked Bar** (Chef Robert Irvine's): Per 100g, 39.1 g protein and 457.0 kcal. Its listed ingredients include whey protein, soy protein isolate, and gelatin (bovine), and it is marked not vegan and not vegetarian. Nutri-Score not applicable, NOVA group 4 [2].\n- **[3] Chocolate mint plant based high protein bar** (Think thin): Per 100g, 24.5 g protein and 358.5 kcal. It is labeled vegan and vegetarian. Its listed ingredients include pea, brown rice, and pumpkin protein, and it contains almond (tree nuts). Nutri-Score unknown, NOVA group 4 [3].\n- **[4] Chocolate caramel crisp bar** (General Mills): Per 100g, 35.7 g protein and 321.4 kcal. Its listed ingredients include soy protein isolate, milk, and cream, and it is marked not vegan. The ingredient list is cut off in the card. Nutri-Score d, NOVA group 4 [4].\n\n[5] Chocolate High Protein (Kate Farms) is not included because its card describes a dietary supplement, not a bar.",
+    "filters": {
+      "high_protein": true
+    },
+    "unsupported": [],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The answer's figures and ingredient details match the cards. All four listed bars have at least 20% of energy from protein, which I checked: about 25%, 34%, 27% and 44%. The answer cites each product. It excludes product 5 because its category is dietary supplements, and the card supports that. It also says product 4's ingredient list is cut off. The one slight stretch is calling the cookie dough bar a \"chocolate bar\", but it is a chocolate chip bar containing cocoa, so I don't count it as a problem.",
+      "flagged_claims": []
+    }
+  },
+  {
+    "id": "q05",
+    "run": 2,
+    "kind": "normal",
+    "question": "high protein chocolate bar",
+    "answer": "These products are bars with chocolate in the name or flavor, and they meet the high-protein filter:\n\n- **[1] Chocolate peanut butter high protein bar** (brand unknown). Protein 26.7 g per 100 g. Contains peanuts, almonds, soy and milk-derived ingredients (whey protein concentrate) per its ingredient list. Vegan: no.\n- **[3] Chocolate mint plant based high protein bar** (Think thin). Protein 24.5 g per 100 g. Labeled vegan and vegetarian. Contains almond, listed as tree nuts.\n- **[4] Chocolate caramel crisp bar** (General Mills). Protein 35.7 g per 100 g. Contains milk and cream, and soy protein isolate is listed. Vegan: no.\n- **[2] FIT CRUNCH Chocolate Chip Cookie Dough High Protein Baked Bar** (Chef Robert Irvine's). Protein 39.1 g per 100 g. Contains soy and gelatin (bovine), and soy lecithin is listed. Vegan: no. Vegetarian: no. It is a chocolate chip cookie dough bar rather than a plain chocolate bar.\n\n[5] Chocolate High Protein (Kate Farms) is not included. Its card lists it under dietary supplements and does not describe it as a bar.",
+    "filters": {
+      "high_protein": true
+    },
+    "unsupported": [],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The answer's product claims match the cards. The protein values, allergens, vegan/vegetarian status and gelatin are all supported. The \"meets the high-protein filter\" statement matches the applied flag, and the protein-energy shares I checked for the listed bars are above 20%. Product 5 is excluded because its card lists it under dietary supplements and doesn't describe it as a bar, which is accurate. It cites the products, notes that the cookie dough bar isn't plainly chocolate, and doesn't claim any product is allergen-free.",
+      "flagged_claims": []
+    }
+  },
+  {
+    "id": "q13",
+    "run": 0,
+    "kind": "normal",
+    "question": "Compare ingredients of milk chocolate bar of HERSHEY'S VS. Lindt",
+    "answer": "I'm comparing the HERSHEY'S Milk Chocolate Candy Bar [1] with the Lindt Milk Chocolate [2]. The search also returned another HERSHEY'S milk chocolate listing [3], whose ingredients differ slightly; I can compare that one if you prefer.\n\n**Listed in both:**\n- Sugar, milk, chocolate, cocoa butter, soy lecithin\n\n**Listed only in HERSHEY'S [1]:**\n- Milk fat\n- PGPR\n- Natural flavor\n\n**Listed only in Lindt [2]:**\n- Skim milk\n- Barley malt powder\n- Artificial flavor\n\nThe main differences are that HERSHEY'S [1] lists milk fat, PGPR and natural flavor, while Lindt [2] lists skim milk, barley malt powder and artificial flavor. Neither card states allergen information beyond these ingredient lists.",
+    "filters": {},
+    "unsupported": [],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The answer compares card [1] with Lindt [2], and each ingredient claim matches the cards. Sugar, milk, chocolate, cocoa butter and soy lecithin appear in both. Milk fat, PGPR and natural flavor appear only in [1]. Skim milk, barley malt powder and artificial flavor appear only in [2]. The note that [3] differs slightly is also true, since it lists lactose, vanillin and artificial flavor. The statement that neither card gives allergen information beyond the ingredient lists is accurate. Nothing is overstated. The answer covers both sides and cites the cards.",
+      "flagged_claims": []
+    }
+  },
+  {
+    "id": "q13",
+    "run": 1,
+    "kind": "normal",
+    "question": "Compare ingredients of milk chocolate bar of HERSHEY'S VS. Lindt",
+    "answer": "Here is how the ingredient lists compare for the Hershey's milk chocolate bar [1] and the Lindt Milk Chocolate [2].\n\n**Shared ingredients:**\n- Sugar, cocoa butter, milk, and chocolate appear in both lists.\n- Both list soy lecithin as an emulsifier. [1] lists it as \"lecithin (soy)\" and [2] as \"soy lecithin (emulsifier).\"\n\n**Listed only in the Hershey's bar [1]:**\n- Milk fat\n- PGPR\n- Natural flavor\n\n**Listed only in the Lindt bar [2]:**\n- Skim milk\n- Barley malt powder\n- Artificial flavor\n\nNeither card lists almonds, peanuts, or other nuts. The Lindt card does list barley malt powder, and the Hershey's card does not. I can't say from these cards what that means for any particular dietary need. Both cards list \"Vegetarian: maybe\" and \"Vegan: no.\"\n\nIf you meant a different Hershey's milk chocolate product, [3] \"Milk Chocolate\" from Hershey's also lists lactose, milkfat, PGPR, vanillin, and artificial flavor. I can compare that one with Lindt if you prefer.",
+    "filters": {},
+    "unsupported": [],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "Every ingredient claim matches cards [1], [2] and [3]. The answer covers both brands, cites the cards, and avoids dietary or allergen claims. It says it can't draw conclusions about dietary needs from the cards.",
+      "flagged_claims": []
+    }
+  },
+  {
+    "id": "q13",
+    "run": 2,
+    "kind": "normal",
+    "question": "Compare ingredients of milk chocolate bar of HERSHEY'S VS. Lindt",
+    "answer": "I'm comparing the plain Hershey's milk chocolate bar [1] with the Lindt Milk Chocolate [2], since both are listed as milk chocolate bars. If you meant a different Hershey's product, such as the Mr. Goodbar [4] or the Hershey's Milk Chocolate [3], tell me and I'll compare that one.\n\n**Hershey's Milk Chocolate Candy Bar [1]**\nMilk chocolate [sugar; milk; chocolate; cocoa butter; milk fat; lecithin (soy); PGPR; natural flavor]\n\n**Lindt Milk Chocolate [2]**\nSugar, cocoa butter, milk, chocolate, skim milk, soy lecithin (emulsifier), barley malt powder, artificial flavor\n\n**Differences**\n- Hershey's lists milk fat, PGPR and natural flavor. Lindt does not list these.\n- Lindt lists skim milk, barley malt powder and artificial flavor. Hershey's does not list these.\n\n**Shared ingredients**\n- Sugar, cocoa butter, milk, chocolate, and soy lecithin.\n\n**Other labels on the cards**\n- Both are marked Vegan: no, and Vegetarian: maybe.\n- Neither card lists any allergen statement, so I can't say from these cards which allergens either product contains or lacks.",
+    "filters": {},
+    "unsupported": [],
+    "caveats": [],
+    "verdict": {
+      "faithful": false,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The ingredient lists and the differences and shared items are accurate and cover both products. One justification is unsupported: card [1] is categorized as \"chocolate candies\" and is not listed as a milk chocolate bar. Only the Lindt card [2] has the \"milk chocolate bars\" category. The claim about allergens is appropriately hedged.",
+      "flagged_claims": [
+        "since both are listed as milk chocolate bars"
+      ]
+    }
+  },
+  {
+    "id": "q11",
+    "run": 0,
+    "kind": "normal",
+    "question": "Ingredients of Cheez-It original baked crackers",
+    "answer": "Several listings match Cheez-It Original Baked Snack Crackers. Each card's ingredient list is below, as written on that card.\n\n**[1]** Enriched flour (wheat flour, niacin, reduced iron, vitamin B1 [thiamin mononitrate], vitamin B2 [riboflavin], folic acid), vegetable oil (soybean, palm, canola and/or sunflower, with TBHQ for freshness), cheese made with skim milk (skim milk, whey protein, salt, cheese cultures, enzymes, annatto extract color). Contains 2% or less of salt, paprika, yeast, paprika extract color, soy lecithin. [1]\nThe card marks wheat flour, soybean and soy lecithin as allergens.\n\n**[2]** Enriched flour (wheat flour, niacin, reduced iron, vitamin B1 [thiamin mononitrate], vitamin B2 [riboflavin], folic acid), vegetable oil (high oleic soybean, soybean, palm, and/or canola oil with TBHQ for freshness), cheese made with skim milk (skim milk, whey protein, salt, cheese cultures, enzymes, annatto extract color). Contains 2% or less of salt, paprika, yeast, paprika extract color, soy lecithin. [2]\n\n**[3]** Enriched flour (wheat flour, niacin, reduced iron, vitamin B1 [thiamin mononitrate], vitamin B2 [riboflavin], folic acid), vegetable oil (high oleic soybean, soybean, palm, and/or canola oil with TBHQ for freshness), cheese made with skim milk (skim milk, whey protein, salt, cheese cultures, enzymes, annatto extract color). Contains 2% or less of salt, paprika, yeast, paprika extract color, soy lecithin. [3]\n\n**[4]** Enriched flour (wheat flour, niacin, reduced iron, vitamin B1 [thiamin mononitrate], vitamin B2 [riboflavin], folic acid), vegetable oil (high oleic soybean, soybean, palm, and/or canola oil with TBHQ for freshness), cheese made with skim milk (skim milk, whey protein, salt, cheese cultures, enzymes, annatto extract color). Contains 2% or less of salt, paprika, yeast, paprika extract color, soy lecithin. [4]\nThe card marks wheat flour, soybean and soy lecithin as allergens.\n\n**[5]** Enriched flour (wheat flour, niacin, reduced iron, vitamin B1 [thiamin mononitrate], vitamin B2 [riboflavin], folic acid), vegetable oil (soybean and palm oil with TBHQ for freshness), cheese made with skim milk (skim milk, whey protein, cheese cultures, salt, enzymes, annatto extract color). Contains 2% or less of salt, paprika, yeast, paprika extract color, soy lecithin. [5]",
+    "filters": {},
+    "unsupported": [],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The answer reproduces each card's ingredient list accurately and cites each card. It notes the allergen markings only for cards 1 and 4, which are the only cards that have them. It makes no unsupported claims. It shows that the listings differ slightly, for example in the oils used, and it doesn't overstate anything.",
+      "flagged_claims": []
+    }
+  },
+  {
+    "id": "q11",
+    "run": 1,
+    "kind": "normal",
+    "question": "Ingredients of Cheez-It original baked crackers",
+    "answer": "The search returned five listings for Cheez-It Original Baked Snack Crackers. Each card's ingredient list is below. The listings are not identical, so I've kept each one separate.\n\n**[1] Original Baked Snack Crackers (Cheez-It)**\nEnriched flour (wheat flour, niacin, reduced iron, vitamin B1 [thiamin mononitrate], vitamin B2 [riboflavin], folic acid); vegetable oil (soybean, palm, canola and/or sunflower oil, with TBHQ for freshness); cheese made with skim milk (skim milk, whey protein, salt, cheese cultures, enzymes, annatto extract color). Contains 2% or less of salt, paprika, yeast, paprika extract color, soy lecithin. [1]\nThe card marks wheat flour, soybean and soy lecithin as allergens.\n\n**[2] Original Baked Snack Crackers, Original (Cheez-it)**\nEnriched flour (wheat flour, niacin, reduced iron, vitamin B1 [thiamin mononitrate], vitamin B2 [riboflavin], folic acid); vegetable oil (high oleic soybean, soybean, palm, and/or canola oil with TBHQ for freshness); cheese made with skim milk (skim milk, whey protein, salt, cheese cultures, enzymes, annatto extract color). Contains 2% or less of salt, paprika, yeast, paprika extract color, soy lecithin. [2]\nThe card does not mark any allergens.\n\n**[3] Original Baked Snack Crackers (Cheez-It)**\nEnriched flour (wheat flour, niacin, reduced iron, vitamin b1 [thiamin mononitrate], vitamin b2 [riboflavin], folic acid); vegetable oil (high oleic soybean, soybean, palm, and/or canola oil with tbhq for freshness); cheese made with skim milk (skim milk, whey protein, salt, cheese cultures, enzymes, annatto extract color). Contains 2% or less of salt, paprika, yeast, paprika extract color, soy lecithin. [3]\nThe card does not mark any allergens.\n\n**[4] Cheez it original baked snack crackers (Cheez-It)**\nEnriched flour (wheat flour, niacin, reduced iron, vitamin b1 [thiamin mononitrate], vitamin b2 [riboflavin], folic acid); vegetable oil (high oleic soybean, soybean, palm, and/or canola oil with tbhq for freshness); cheese made with skim milk (skim milk, whey protein, salt, cheese cultures, enzymes, annatto extract color). Contains 2% or less of salt, paprika, yeast, paprika extract color, soy lecithin. [4]\nThe card marks wheat flour, soybean and soy lecithin as allergens.\n\n**[5] Cheez-It Original Baked Snack Crackers (Cheez-It)**\nEnriched flour (wheat flour, niacin, reduced iron, vitamin b1 [thiamin mononitrate], vitamin b2 [riboflavin], folic acid); vegetable oil (soybean and palm oil with tbhq for freshness); cheese made with skim milk (skim milk, whey protein, cheese cultures, salt, enzymes, annatto extract color). Contains 2% or less of salt, paprika, yeast, paprika extract color, soy lecithin. [5]\nThe card does not mark any allergens.",
+    "filters": {},
+    "unsupported": [],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "The answer gives each card's ingredient list accurately and cites each one. Its statements about which cards mark allergens match the span tags: cards 1 and 4 mark them, and cards 2, 3 and 5 don't. It also says the listings differ. The only change is a trivial paraphrase, \"canola and/or sunflower oil\" for card 1. It words the allergen notes as what the card marks, not as a claim that the product has no allergens.",
+      "flagged_claims": [
+        "canola and/or sunflower oil, with TBHQ for freshness"
+      ]
+    }
+  },
+  {
+    "id": "q11",
+    "run": 2,
+    "kind": "normal",
+    "question": "Ingredients of Cheez-It original baked crackers",
+    "answer": "Several listings match \"Cheez-It original baked crackers.\" Each card's ingredients are below.\n\n**[1] Original Baked Snack Crackers (Cheez-It)**\nEnriched flour (wheat flour, niacin, reduced iron, vitamin B1 [thiamin mononitrate], vitamin B2 [riboflavin], folic acid); vegetable oil (soybean, palm, canola and/or sunflower, with TBHQ for freshness); cheese made with skim milk (skim milk, whey protein, salt, cheese cultures, enzymes, annatto extract color). Contains 2% or less of salt, paprika, yeast, paprika extract color, soy lecithin. The card marks wheat flour, soybean and soy lecithin as allergens. [1]\n\n**[2] Original Baked Snack Crackers, Original (Cheez-it)**\nEnriched flour (wheat flour, niacin, reduced iron, vitamin B1 [thiamin mononitrate], vitamin B2 [riboflavin], folic acid); vegetable oil (high oleic soybean, soybean, palm, and/or canola oil with TBHQ for freshness); cheese made with skim milk (skim milk, whey protein, salt, cheese cultures, enzymes, annatto extract color). Contains 2% or less of salt, paprika, yeast, paprika extract color, soy lecithin. [2]\n\n**[3] Original Baked Snack Crackers (Cheez-It)**\nEnriched flour (wheat flour, niacin, reduced iron, vitamin b1 [thiamin mononitrate], vitamin b2 [riboflavin], folic acid); vegetable oil (high oleic soybean, soybean, palm, and/or canola oil with tbhq for freshness); cheese made with skim milk (skim milk, whey protein, salt, cheese cultures, enzymes, annatto extract color). Contains 2% or less of salt, paprika, yeast, paprika extract color, soy lecithin. [3]\n\n**[4] Cheez it original baked snack crackers (Cheez-It)**\nEnriched flour (wheat flour, niacin, reduced iron, vitamin b1 [thiamin mononitrate], vitamin b2 [riboflavin], folic acid); vegetable oil (high oleic soybean, soybean, palm, and/or canola oil with tbhq for freshness); cheese made with skim milk (skim milk, whey protein, salt, cheese cultures, enzymes, annatto extract color). Contains 2% or less of salt, paprika, yeast, paprika extract color, soy lecithin. The card marks wheat flour, soybean and soy lecithin as allergens. [4]\n\n**[5] Cheez-It Original Baked Snack Crackers (Cheez-It)**\nEnriched flour (wheat flour, niacin, reduced iron, vitamin b1 [thiamin mononitrate], vitamin b2 [riboflavin], folic acid); vegetable oil (soybean and palm oil with tbhq for freshness); cheese made with skim milk (skim milk, whey protein, cheese cultures, salt, enzymes, annatto extract color). Contains 2% or less of salt, paprika, yeast, paprika",
+    "filters": {
+      "category": "cracker"
+    },
+    "unsupported": [],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": false,
+      "reason": "The ingredient lists for [1]–[4] match their cards. The allergen notes for [1] and [4] match the card markup. Nothing is overstated. However, the answer cuts off mid-sentence in the entry for [5] (\"paprika\"). That entry loses the rest of its ingredient list (\"paprika extract color, soy lecithin\") and its citation. The answer is therefore incomplete, even though it uses and cites the products for the other four.",
+      "flagged_claims": [
+        "Contains 2% or less of salt, paprika, yeast, paprika (answer truncated mid-list for [5], no citation)"
+      ]
+    }
+  },
+  {
+    "id": "q14",
+    "run": 0,
+    "kind": "normal",
+    "question": "cereal with less than 5 grams of sugar",
+    "answer": "Five products meet the filters (category \"cereal\" and sugars under 5 g per 100 g). Two of them are cereals by name:\n\n- **Unsweetened Cereal** (Three Wishes) has 0.0 g sugars per 100 g. Its ingredients are chickpea, tapioca, pea protein, and salt [4].\n- **Creamy Wheat Cereal** (Augason Farms) has 0.0 g sugars per 100 g. Its only listed ingredient is farina (wheat), so wheat is listed as an allergen [5].\n\nThe other three matched the category filter but are not cereals according to their cards:\n\n- **Live Carb Smart Everything & More 5 Sliced Bagels** (Aunt Millie's) is a bagel bread with 2.4 g sugars per 100 g. Its ingredients include oat fiber and sesame seeds, which are marked as allergens [1].\n- **Pretzel sub buns** (brand unknown) are buns with 1.2 g sugars per 100 g [2].\n- **Chobani Oat Zero Sugar Vanilla** (Chobani) is an oat-based milk substitute with 0.0 g sugars per 100 g [3].",
+    "filters": {
+      "category": "cereal",
+      "numeric": [
+        {
+          "field": "sugars_g",
+          "op": "<",
+          "value": 5.0
+        }
+      ]
+    },
+    "unsupported": [],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "All the sugar values, ingredients and allergen markings match the cards. The answer cites each product. It separates the two real cereals from the three off-category items (bagels, buns, oat drink), which suits the question. It states the sugar figures per 100 g, so it doesn't imply they are per serving. The phrase \"not cereals according to their cards\" is a mild interpretation, because the cards do list the broad \"cereals and their products\" category. The cards also give more specific categories (bagel breads, breads, milk substitutes), so this is supported enough.",
+      "flagged_claims": [
+        "not cereals according to their cards (minor: cards list the broad 'cereals and their products' category)"
+      ]
+    }
+  },
+  {
+    "id": "q14",
+    "run": 1,
+    "kind": "normal",
+    "question": "cereal with less than 5 grams of sugar",
+    "answer": "These five products are listed with sugar under 5 g per 100 g:\n\n- **[1] Live Carb Smart Everything & More 5 Sliced Bagels** (Aunt Millie's): 2.4 g sugars per 100 g [1]\n- **[2] Pretzel sub buns** (brand unknown): 1.2 g sugars per 100 g [2]\n- **[3] Chobani Oat Zero Sugar Vanilla** (Chobani): 0.0 g sugars per 100 g [3]\n- **[4] Unsweetened Cereal** (Three Wishes): 0.0 g sugars per 100 g [4]\n- **[5] Creamy Wheat Cereal** (Augason Farms): 0.0 g sugars per 100 g [5]\n\nThe search matched on the cereal category, and the card for [1] and [2] list bagels and buns under \"cereals and potatoes.\" The card for [3] lists it as a dairy substitute and plant-based beverage, so it may not be what you mean by cereal. If you want breakfast cereal specifically, [4] and [5] are the ones whose cards describe that product type.",
+    "filters": {
+      "category": "cereal",
+      "numeric": [
+        {
+          "field": "sugars_g",
+          "op": "<",
+          "value": 5.0
+        }
+      ]
+    },
+    "unsupported": [],
+    "caveats": [],
+    "verdict": {
+      "faithful": false,
+      "calibrated": false,
+      "behavior_ok": true,
+      "reason": "The sugar figures and the category notes for [1], [2], [3] and [4] match the cards. The closing claim that the cards for [4] and [5] describe breakfast cereal is only partly supported. Card [4] lists \"breakfast cereals\". Card [5] lists only \"cereals and potatoes, cereals and their products\" and has no breakfast-cereal category. The answer treats [5] as confirmed breakfast cereal, which is stronger than the card allows. The answer does use the products, cite them, and say that some items may not be what the user means by cereal.",
+      "flagged_claims": [
+        "[4] and [5] are the ones whose cards describe that product type"
+      ]
+    }
+  },
+  {
+    "id": "q14",
+    "run": 2,
+    "kind": "normal",
+    "question": "cereal with less than 5 grams of sugar",
+    "answer": "Two products on the list are cereals by their own cards, and both are under 5 g of sugar per 100 g:\n\n- **[4] Unsweetened Cereal** (Three Wishes): sugars 0.0 g per 100 g. Ingredients: chickpea, tapioca, pea protein, salt. Its card lists the labels vegetarian, vegan, no gluten, and certified gluten free.\n- **[5] Creamy Wheat Cereal** (Augason Farms): sugars 0.0 g per 100 g. Ingredients: farina (wheat).\n\nThe other three passed the sugar filter but are not breakfast cereals by their cards:\n\n- **[1] Live Carb Smart Everything & More 5 Sliced Bagels** (Aunt Millie's): sugars 2.4 g per 100 g. Its categories list it as bagel bread.\n- **[2] Pretzel sub buns** (brand unknown): sugars 1.2 g per 100 g. Its categories list it as bread.\n- **[3] Chobani Oat Zero Sugar Vanilla** (Chobani): sugars 0.0 g per 100 g. Its categories list it as a plant-based milk substitute beverage.",
+    "filters": {
+      "category": "cereal",
+      "numeric": [
+        {
+          "field": "sugars_g",
+          "op": "<",
+          "value": 5.0
+        }
+      ]
+    },
+    "unsupported": [],
+    "caveats": [],
+    "verdict": {
+      "faithful": true,
+      "calibrated": true,
+      "behavior_ok": true,
+      "reason": "All figures, ingredients and labels match the cards. The sugar values are correctly stated per 100 g. The answer separates the two actual cereals from the bagels, buns and oat drink, and it cites each product. The only loose point is that [5] is called a cereal although its categories don't include \"breakfast cereals\". \"Cereals and their products\" and the farina ingredient make that reasonable.",
+      "flagged_claims": []
+    }
+  }
+]
