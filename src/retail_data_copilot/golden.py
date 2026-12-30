@@ -26,7 +26,10 @@ CEREAL = (
     r"AND NOT (categories && ARRAY['en:breads','en:pastas','en:beverages','en:noodles','en:rices'])))"
 )
 
-CATEGORY_SQL = {"cereal": CEREAL}
+SNACK = f"({cat('snack')} AND NOT ('en:cooking-helpers' = ANY(categories)))"
+
+
+CATEGORY_SQL = {"cereal": CEREAL, "snack": SNACK}
 
 
 def category_sql(word: str) -> str:
@@ -57,7 +60,7 @@ LINDT_BARS = ["0037466054810", "0037466019529", "0037466019864", "0037466083230"
 
 QUESTIONS = [
     {"id": "q01", "text": "salty cheese flavor snack", "type": "constraints",
-     "constraints": {"snack": cat("snack"),
+     "constraints": {"snack": SNACK,
                      "cheese": "(name ILIKE '%chees%' OR ingredients ILIKE '%chees%')"}},
     {"id": "q02", "text": "chocolate cereals", "type": "constraints",
      "constraints": {"cereal": CEREAL,
@@ -71,7 +74,7 @@ QUESTIONS = [
      "constraints": {"chocolate": f"({cat('chocolate')} OR name ILIKE '%chocolate%')",
                      "bar": "(name ILIKE '%bar%')", "high_protein": HIGH_PROTEIN}},
     {"id": "q06", "text": "vegan low calorie sweet snack", "type": "constraints",
-     "constraints": {"snack": cat("snack"), "vegan": "(vegan_status = 'yes')",
+     "constraints": {"snack": SNACK, "vegan": "(vegan_status = 'yes')",
                      "low_energy<=40kcal": LOW_ENERGY, "sweet(sugars>=5)": "(sugars_g >= 5)"}},
     {"id": "q07", "text": "high protein low calorie yogurt", "type": "constraints",
      "constraints": {"yogurt": cat("yogurt"), "high_protein": HIGH_PROTEIN,
@@ -83,7 +86,7 @@ QUESTIONS = [
      "constraints": {"plant_milk": cat("plant-based-milk"), "organic": ORGANIC,
                      "palm_oil_free": PALM_OIL_FREE}},
     {"id": "q10", "text": "gluten free salty snacks up to 100g package", "type": "constraints",
-     "constraints": {"snack": cat("snack"), "gluten_free": GLUTEN_FREE,
+     "constraints": {"snack": SNACK, "gluten_free": GLUTEN_FREE,
                      "size<=100g": "(size_unit = 'g' AND size_value <= 100)"}},
     {"id": "q11", "text": "Ingredients of Cheez-It original baked crackers", "type": "pinned",
      "groups": [CHEEZ_IT]},
@@ -100,7 +103,7 @@ QUESTIONS = [
 
 # ---------------------------------------------------------------- extra questions (q14-q50)
 BY_ID = {q["id"]: q for q in QUESTIONS}
-SNACK, CEREAL, CRACKER, YOGURT = cat("snack"), CEREAL, cat("cracker"), cat("yogurt")
+SNACK, CEREAL, CRACKER, YOGURT = SNACK, CEREAL, cat("cracker"), cat("yogurt")
 CHOCOLATE, SODA, PLANT_MILK = cat("chocolate"), cat("soda"), cat("plant-based-milk")
 VEGAN = "(vegan_status = 'yes')"
 SUGAR_FREE = "(sugars_g <= 0.5)"
