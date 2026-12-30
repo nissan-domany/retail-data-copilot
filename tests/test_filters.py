@@ -79,3 +79,7 @@ def test_snack_category_excludes_cooking_helpers():
 def test_cracker_category_excludes_cookies_by_tag():
     where, _ = to_sql(Filters(category="cracker"))
     assert "en:crackers-appetizers" in where
+
+def test_chocolate_category_is_chocolate_confectionery():
+    where, _ = to_sql(Filters(category="chocolate"))
+    assert "en:chocolate-candies" in where

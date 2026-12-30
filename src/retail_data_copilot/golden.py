@@ -33,8 +33,10 @@ CRACKER = (
     rf"OR (name ~* '\mcrackers?\M' AND NOT ('en:sweet-snacks' = ANY(categories)))))"
 )
 
+CHOCOLATE = ("(categories && ARRAY['en:chocolate-candies','en:chocolates','en:chocolate-bars',"
+             "'en:candy-chocolate-bars','en:dark-chocolates','en:milk-chocolates'])")
 
-CATEGORY_SQL = {"cereal": CEREAL, "snack": SNACK, "cracker": CRACKER}
+CATEGORY_SQL = {"cereal": CEREAL, "snack": SNACK, "cracker": CRACKER, "chocolate": CHOCOLATE}
 
 
 def category_sql(word: str) -> str:
@@ -109,7 +111,7 @@ QUESTIONS = [
 # ---------------------------------------------------------------- extra questions (q14-q50)
 BY_ID = {q["id"]: q for q in QUESTIONS}
 SNACK, CEREAL, CRACKER, YOGURT = SNACK, CEREAL, CRACKER, cat("yogurt")
-CHOCOLATE, SODA, PLANT_MILK = cat("chocolate"), cat("soda"), cat("plant-based-milk")
+CHOCOLATE, SODA, PLANT_MILK = CHOCOLATE, cat("soda"), cat("plant-based-milk")
 VEGAN = "(vegan_status = 'yes')"
 SUGAR_FREE = "(sugars_g <= 0.5)"
 
