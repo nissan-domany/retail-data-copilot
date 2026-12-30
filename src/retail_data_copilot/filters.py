@@ -9,7 +9,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from retail_data_copilot.golden import GLUTEN_FREE, NO_PEANUTS, ORGANIC, PALM_OIL_FREE, VEGAN, cat, HIGH_PROTEIN
+from retail_data_copilot.golden import GLUTEN_FREE, NO_PEANUTS, ORGANIC, PALM_OIL_FREE, VEGAN, cat, HIGH_PROTEIN, category_sql
 
 Category = Literal["snack", "cereal", "cracker", "yogurt", "chocolate", "soda", "plant-based-milk"]
 NumericField = Literal["energy_kcal", "sugars_g", "protein_g", "fat_g", "sat_fat_g", "fiber_g", "carbs_g"]
@@ -100,7 +100,7 @@ def to_sql(f: Filters) -> tuple[str, list]:
     """Return (WHERE fragment, parameters). The placeholders appear in the same order as the parameters."""
     parts, params = [], []
     if f.category:
-        parts.append(esc(cat(f.category)))
+        parts.append(esc(category_sql(f.category)))
     for n in f.numeric:
         parts.append(f"({n.field} {n.op} %s)")
         params.append(n.value)

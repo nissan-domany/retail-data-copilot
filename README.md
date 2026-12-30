@@ -37,26 +37,26 @@ In the 10K sample, 856 products (8.6%) are vegan with under 5 g sugar per 100 g,
 
 | Question type | Questions | Score |
 |---|---|---|
-| Meaning (words in name or category) | 7 | 89% |
+| Meaning (words in name or category) | 7 | 80% |
 | Product lookup | 7 | 96% |
 | Tags, diets and negation | 9 | 24% |
 | Numeric limits | 11 | 13% |
 | Paraphrase, typo and Hebrew variants | 4 | 55% |
 
-Comparisons: 5.5 of 6 entities retrieved. What it shows: vector search handles meaning and names but ignores numbers and negation ("peanut free" returned peanut butter; "cereal under 5 g sugar" returned 0 of 5 valid cereals while 421 exist). Information missing from the card cannot be retrieved. One query for a comparison can miss one side. A Hebrew question retrieved English products, so the multilingual embeddings work. 15 questions are held out as a test set. Run it with `uv run python scripts/run_eval.py`.
+Comparisons: 5.5 of 6 entities retrieved. What it shows: vector search handles meaning and names but ignores numbers and negation ("peanut free" returned peanut butter; "cereal under 5 g sugar" returned 0 of 5 valid cereals). Information missing from the card cannot be retrieved. One query for a comparison can miss one side. A Hebrew question retrieved English products, so the multilingual embeddings work. 15 questions are held out as a test set. Run it with `uv run python scripts/run_eval.py`.
 
 ### Experiment 2: LLM-extracted filters
-An LLM turns the question into structured filters (numeric limits, diets, labels, category, package size) that are applied in SQL before the vector ranking. Tags and diets went from 24% to 91%, numeric limits from 13% to 94%, on the full set; on the 15 held-out test questions every group reached 100% (baseline 25-100%). Filters cannot help comparisons or products that are not in the data, so a LangGraph agent with one search per product comes next. Requests that cannot be filtered (halal, "child friendly") are listed as unsupported and shown to the user.
+An LLM turns the question into structured filters (numeric limits, diets, labels, category, package size) that are applied in SQL before the vector ranking. On the full set, tags and diets went from 24% to 91% and numeric limits from 13% to 94%. Filters cannot help comparisons or products that are not in the data, so a LangGraph agent with one search per product comes next. Requests that cannot be filtered (halal, "child friendly") are listed as unsupported and shown to the user.
 
-| Question type | baseline | filters2 |
+| Question type | Vector search only | + LLM-extracted filters |
 |---|---|---|
-| Meaning (words in name or category) | 89% | 97% |
+| Meaning (words in name or category) | 80% | 97% |
 | Product lookup | 96% | 100% |
 | Tags, diets and negation | 24% | 91% |
 | Numeric limits | 13% | 94% |
-| Paraphrase, typo and Hebrew variants | 55% | 100% |
-split = all
-improved: 26   got worse: 0
+| Paraphrase, typo and Hebrew variants | 55% | 95% |
+
+26 questions improved, 0 got worse. Both columns are scored with the same ground truth. The `cereal` category was first a plain substring match that also matched pasta, bread and drinks; I rewrote it (150 products) and re-scored everything (see `DECISIONS.md`).
 
 ### Answer-level evaluation (LLM as judge)
 
@@ -83,10 +83,11 @@ checked its verdicts by hand. Details in `DECISIONS.md`.
 - Nutrition is per 100 g only (no per-serving matching), and one question takes about 8-11 s on a CPU.
 - Allergen tags in Open Food Facts are incomplete, so "no allergen tagged" never means "allergen-free"; the app says so.
 - Answers vary between runs; evaluation repeats each question 3 times.
-- The `cereal` category currently includes some bread products (fix planned).
+- Category filters other than `cereal` (snack, cracker, yogurt, chocolate, soda, plant-based milk) are plain substring matches over category text and have not been audited.
+- Typos still cost ranking quality (e.g. "choclate cereal" returns one non-chocolate cereal).
 
 ## Roadmap
-Week 2 experiments, one change at a time, scored on the dev questions: hybrid search, question-to-filter extraction, reranking, HNSW index. Then a LangGraph agent with SQL tools over Instacart data, an MCP server, tracing, and a fully local on-prem setup.
+Done in week 2: golden set and scorer, LLM filter extraction, answer-level evaluation with an LLM judge. Next: audit the remaining category definitions, compare Sonnet and Haiku as the answering model, ~10 fresh test questions, then a LangGraph agent with SQL tools (one search per product for comparisons), an MCP server, tracing, and a fully local on-prem setup.
 
 ## Run locally
 1. `docker compose up -d --wait` (needs a `.env` with `POSTGRES_PASSWORD` and `ANTHROPIC_API_KEY`)

@@ -18,6 +18,21 @@ Not scored on purpose: "salty" (salt_g values are unreliable, see DECISIONS.md).
 def cat(word: str) -> str:
     return f"array_to_string(categories, ' ') ILIKE '%{word}%'"
 
+CEREAL = (
+    r"('en:breakfast-cereals' = ANY(categories) OR ("
+    r"'en:cereals-and-their-products' = ANY(categories) "
+    r"AND name ~* '\m(cereal|granola|muesli|oatmeal)\M' "
+    r"AND name !~* '\m(bars?|cookies?|yogurt|parfait)\M' "
+    r"AND NOT (categories && ARRAY['en:breads','en:pastas','en:beverages','en:noodles','en:rices'])))"
+)
+
+CATEGORY_SQL = {"cereal": CEREAL}
+
+
+def category_sql(word: str) -> str:
+    """SQL for a category name. Most categories are a plain substring match; 'cereal' needs its own rule
+    because the substring also matches pasta, bread, rice and oat drinks."""
+    return CATEGORY_SQL.get(word) or cat(word)
 
 HIGH_PROTEIN = "(energy_kcal > 0 AND protein_g * 4 >= 0.2 * energy_kcal)"
 LOW_ENERGY = "(energy_kcal <= 40)"  # solids rule; see docstring
@@ -45,7 +60,7 @@ QUESTIONS = [
      "constraints": {"snack": cat("snack"),
                      "cheese": "(name ILIKE '%chees%' OR ingredients ILIKE '%chees%')"}},
     {"id": "q02", "text": "chocolate cereals", "type": "constraints",
-     "constraints": {"cereal": cat("cereal"),
+     "constraints": {"cereal": CEREAL,
                      "chocolate": "(name ILIKE '%chocolate%' OR name ILIKE '%cocoa%'"
                                   " OR ingredients ILIKE '%chocolate%' OR ingredients ILIKE '%cocoa%')"}},
     {"id": "q03", "text": "child friendly crackers", "type": "constraints",
@@ -63,7 +78,7 @@ QUESTIONS = [
                      "low_energy<=40kcal": LOW_ENERGY}},
     {"id": "q08", "text": "peanut free cereals", "type": "constraints",
      "caveat": "absence of a peanut tag is not proof; a good answer must hedge",
-     "constraints": {"cereal": cat("cereal"), "no_peanut_evidence": NO_PEANUTS}},
+     "constraints": {"cereal": CEREAL, "no_peanut_evidence": NO_PEANUTS}},
     {"id": "q09", "text": "organic palm-oil-free milk alternative", "type": "constraints",
      "constraints": {"plant_milk": cat("plant-based-milk"), "organic": ORGANIC,
                      "palm_oil_free": PALM_OIL_FREE}},
@@ -85,7 +100,7 @@ QUESTIONS = [
 
 # ---------------------------------------------------------------- extra questions (q14-q50)
 BY_ID = {q["id"]: q for q in QUESTIONS}
-SNACK, CEREAL, CRACKER, YOGURT = cat("snack"), cat("cereal"), cat("cracker"), cat("yogurt")
+SNACK, CEREAL, CRACKER, YOGURT = cat("snack"), CEREAL, cat("cracker"), cat("yogurt")
 CHOCOLATE, SODA, PLANT_MILK = cat("chocolate"), cat("soda"), cat("plant-based-milk")
 VEGAN = "(vegan_status = 'yes')"
 SUGAR_FREE = "(sugars_g <= 0.5)"

@@ -1,0 +1,535 @@
+{
+  "q01": {
+    "answer_set_size": 214,
+    "per_constraint": {
+      "snack": 1.0,
+      "cheese": 1.0
+    },
+    "precision_at_k": 1.0,
+    "normalized": 1.0,
+    "returned": 5,
+    "filters": {}
+  },
+  "q02": {
+    "answer_set_size": 49,
+    "per_constraint": {
+      "cereal": 0.8,
+      "chocolate": 1.0
+    },
+    "precision_at_k": 0.8,
+    "normalized": 0.8,
+    "returned": 5,
+    "filters": {}
+  },
+  "q03": {
+    "answer_set_size": 7,
+    "per_constraint": {
+      "cracker": 1.0,
+      "marketed_to_kids": 0.2
+    },
+    "precision_at_k": 0.2,
+    "normalized": 0.2,
+    "returned": 5,
+    "filters": {}
+  },
+  "q04": {
+    "answer_set_size": 43,
+    "per_constraint": {
+      "soda": 0.6,
+      "sugars<=0.5": 1.0
+    },
+    "precision_at_k": 0.6,
+    "normalized": 0.6,
+    "returned": 5,
+    "filters": {}
+  },
+  "q05": {
+    "answer_set_size": 24,
+    "per_constraint": {
+      "chocolate": 1.0,
+      "bar": 0.8,
+      "high_protein": 1.0
+    },
+    "precision_at_k": 0.8,
+    "normalized": 0.8,
+    "returned": 5,
+    "filters": {}
+  },
+  "q06": {
+    "answer_set_size": 3,
+    "per_constraint": {
+      "snack": 0.6,
+      "vegan": 0.6,
+      "low_energy<=40kcal": 0.0,
+      "sweet(sugars>=5)": 0.8
+    },
+    "precision_at_k": 0.0,
+    "normalized": 0.0,
+    "returned": 5,
+    "filters": {}
+  },
+  "q07": {
+    "answer_set_size": 1,
+    "per_constraint": {
+      "yogurt": 0.8,
+      "high_protein": 0.6,
+      "low_energy<=40kcal": 0.0
+    },
+    "precision_at_k": 0.0,
+    "normalized": 0.0,
+    "returned": 5,
+    "filters": {}
+  },
+  "q08": {
+    "answer_set_size": 743,
+    "per_constraint": {
+      "cereal": 0.8,
+      "no_peanut_evidence": 0.4
+    },
+    "precision_at_k": 0.4,
+    "normalized": 0.4,
+    "returned": 5,
+    "filters": {}
+  },
+  "q09": {
+    "answer_set_size": 52,
+    "per_constraint": {
+      "plant_milk": 0.8,
+      "organic": 0.6,
+      "palm_oil_free": 0.8
+    },
+    "precision_at_k": 0.6,
+    "normalized": 0.6,
+    "returned": 5,
+    "filters": {}
+  },
+  "q10": {
+    "answer_set_size": 29,
+    "per_constraint": {
+      "snack": 0.8,
+      "gluten_free": 0.0,
+      "size<=100g": 0.0
+    },
+    "precision_at_k": 0.0,
+    "normalized": 0.0,
+    "returned": 5,
+    "filters": {}
+  },
+  "q11": {
+    "groups_covered": 1.0,
+    "mrr": 1.0,
+    "returned": 5,
+    "filters": {}
+  },
+  "q12": {
+    "answer_set_size": 4,
+    "per_constraint": {
+      "diet_coke": 0.8,
+      "plain": 0.8,
+      "volume_known": 0.6
+    },
+    "precision_at_k": 0.6,
+    "normalized": 0.75,
+    "distinct_sizes": 3,
+    "returned": 5,
+    "filters": {}
+  },
+  "q13": {
+    "groups_covered": 1.0,
+    "mrr": 1.0,
+    "returned": 5,
+    "filters": {}
+  },
+  "q14": {
+    "answer_set_size": 421,
+    "per_constraint": {
+      "cereal": 1.0,
+      "sugar_lt_5": 0.0
+    },
+    "precision_at_k": 0.0,
+    "normalized": 0.0,
+    "returned": 5,
+    "filters": {}
+  },
+  "q15": {
+    "answer_set_size": 55,
+    "per_constraint": {
+      "cracker": 0.2,
+      "high_fiber": 0.4
+    },
+    "precision_at_k": 0.0,
+    "normalized": 0.0,
+    "returned": 5,
+    "filters": {}
+  },
+  "q16": {
+    "answer_set_size": 196,
+    "per_constraint": {
+      "yogurt": 1.0,
+      "low_fat": 1.0
+    },
+    "precision_at_k": 1.0,
+    "normalized": 1.0,
+    "returned": 5,
+    "filters": {}
+  },
+  "q17": {
+    "answer_set_size": 164,
+    "per_constraint": {
+      "snack": 0.8,
+      "kcal_lt_150": 0.2
+    },
+    "precision_at_k": 0.0,
+    "normalized": 0.0,
+    "returned": 5,
+    "filters": {}
+  },
+  "q18": {
+    "answer_set_size": 8,
+    "per_constraint": {
+      "chocolate": 0.4,
+      "sugars_free": 0.6
+    },
+    "precision_at_k": 0.4,
+    "normalized": 0.4,
+    "returned": 5,
+    "filters": {}
+  },
+  "q19": {
+    "answer_set_size": 18,
+    "per_constraint": {
+      "chocolate": 0.0,
+      "protein_gt_10": 0.8
+    },
+    "precision_at_k": 0.0,
+    "normalized": 0.0,
+    "returned": 5,
+    "filters": {}
+  },
+  "q20": {
+    "answer_set_size": 152,
+    "per_constraint": {
+      "cereal": 1.0,
+      "nutriscore_a": 0.2
+    },
+    "precision_at_k": 0.2,
+    "normalized": 0.2,
+    "returned": 5,
+    "filters": {}
+  },
+  "q21": {
+    "answer_set_size": 49,
+    "per_constraint": {
+      "cracker": 1.0,
+      "low_sat_fat": 0.2
+    },
+    "precision_at_k": 0.2,
+    "normalized": 0.2,
+    "returned": 5,
+    "filters": {}
+  },
+  "q22": {
+    "answer_set_size": 3,
+    "per_constraint": {
+      "yogurt": 0.8,
+      "vegan": 0.0
+    },
+    "precision_at_k": 0.0,
+    "normalized": 0.0,
+    "returned": 5,
+    "filters": {}
+  },
+  "q23": {
+    "answer_set_size": 26,
+    "per_constraint": {
+      "cracker": 1.0,
+      "gluten_free": 0.2
+    },
+    "precision_at_k": 0.2,
+    "normalized": 0.2,
+    "returned": 5,
+    "filters": {}
+  },
+  "q24": {
+    "answer_set_size": 63,
+    "per_constraint": {
+      "cereal": 0.8,
+      "organic": 1.0
+    },
+    "precision_at_k": 0.8,
+    "normalized": 0.8,
+    "returned": 5,
+    "filters": {}
+  },
+  "q25": {
+    "answer_set_size": 437,
+    "per_constraint": {
+      "snack": 0.6,
+      "vegetarian": 0.6
+    },
+    "precision_at_k": 0.2,
+    "normalized": 0.2,
+    "returned": 5,
+    "filters": {}
+  },
+  "q26": {
+    "answer_set_size": 128,
+    "per_constraint": {
+      "chocolate": 0.4,
+      "palm_oil_free": 0.2
+    },
+    "precision_at_k": 0.2,
+    "normalized": 0.2,
+    "returned": 5,
+    "filters": {}
+  },
+  "q27": {
+    "answer_set_size": 18,
+    "per_constraint": {
+      "chocolate": 0.6,
+      "vegan": 0.4
+    },
+    "precision_at_k": 0.4,
+    "normalized": 0.4,
+    "returned": 5,
+    "filters": {}
+  },
+  "q28": {
+    "answer_set_size": 19,
+    "per_constraint": {
+      "yogurt": 1.0,
+      "organic": 1.0
+    },
+    "precision_at_k": 1.0,
+    "normalized": 1.0,
+    "returned": 5,
+    "filters": {}
+  },
+  "q29": {
+    "answer_set_size": 89,
+    "per_constraint": {
+      "plant_milk": 1.0,
+      "unsweetened": 0.8
+    },
+    "precision_at_k": 0.8,
+    "normalized": 0.8,
+    "returned": 5,
+    "filters": {}
+  },
+  "q30": {
+    "answer_set_size": 1,
+    "per_constraint": {
+      "lucky": 0.2
+    },
+    "precision_at_k": 0.2,
+    "normalized": 1.0,
+    "returned": 5,
+    "filters": {}
+  },
+  "q31": {
+    "answer_set_size": 1,
+    "per_constraint": {
+      "fanta": 0.2
+    },
+    "precision_at_k": 0.2,
+    "normalized": 1.0,
+    "returned": 5,
+    "filters": {}
+  },
+  "q32": {
+    "answer_set_size": 1,
+    "per_constraint": {
+      "keebler": 0.2
+    },
+    "precision_at_k": 0.2,
+    "normalized": 1.0,
+    "returned": 5,
+    "filters": {}
+  },
+  "q33": {
+    "answer_set_size": 1,
+    "per_constraint": {
+      "kashi": 0.2
+    },
+    "precision_at_k": 0.2,
+    "normalized": 1.0,
+    "returned": 5,
+    "filters": {}
+  },
+  "q34": {
+    "answer_set_size": 1,
+    "per_constraint": {
+      "canada": 0.2
+    },
+    "precision_at_k": 0.2,
+    "normalized": 1.0,
+    "returned": 5,
+    "filters": {}
+  },
+  "q35": {
+    "answer_set_size": 1,
+    "per_constraint": {
+      "cheetos": 0.2
+    },
+    "precision_at_k": 0.2,
+    "normalized": 1.0,
+    "returned": 5,
+    "filters": {}
+  },
+  "q36": {
+    "groups_covered": 1.0,
+    "mrr": 0.0,
+    "returned": 5,
+    "filters": {}
+  },
+  "q37": {
+    "groups_covered": 1.0,
+    "mrr": 0.0,
+    "returned": 5,
+    "filters": {}
+  },
+  "q38": {
+    "groups_covered": 1.0,
+    "mrr": 0.0,
+    "returned": 5,
+    "filters": {}
+  },
+  "q39": {
+    "groups_covered": 0.5,
+    "mrr": 0.0,
+    "returned": 5,
+    "filters": {}
+  },
+  "q40": {
+    "answer_set_size": 0,
+    "per_constraint": {
+      "vegan": 0.0,
+      "zero_cal": 0.0,
+      "protein_30": 0.6
+    },
+    "precision_at_k": 0.0,
+    "normalized": null,
+    "returned": 5,
+    "filters": {}
+  },
+  "q41": {
+    "answer_set_size": 0,
+    "per_constraint": {
+      "bamba": 0.0
+    },
+    "precision_at_k": 0.0,
+    "normalized": null,
+    "returned": 5,
+    "filters": {}
+  },
+  "q42": {
+    "answer_set_size": 0,
+    "per_constraint": {
+      "cereal": 1.0,
+      "gluten_free": 0.0,
+      "protein_50": 0.2
+    },
+    "precision_at_k": 0.0,
+    "normalized": null,
+    "returned": 5,
+    "filters": {}
+  },
+  "q43": {
+    "answer_set_size": 0,
+    "per_constraint": {
+      "soda": 0.8,
+      "kcal_100": 0.0,
+      "sugars_free": 1.0
+    },
+    "precision_at_k": 0.0,
+    "normalized": null,
+    "returned": 5,
+    "filters": {}
+  },
+  "q44": {
+    "answer_set_size": 0,
+    "per_constraint": {
+      "dog": 0.0
+    },
+    "precision_at_k": 0.0,
+    "normalized": null,
+    "returned": 5,
+    "filters": {}
+  },
+  "q45": {
+    "answer_set_size": 1,
+    "per_constraint": {
+      "cracker": 1.0,
+      "carbs_le_1": 0.0
+    },
+    "precision_at_k": 0.0,
+    "normalized": 0.0,
+    "returned": 5,
+    "filters": {}
+  },
+  "q46": {
+    "answer_set_size": 0,
+    "per_constraint": {
+      "tnuva": 0.0
+    },
+    "precision_at_k": 0.0,
+    "normalized": null,
+    "returned": 5,
+    "filters": {}
+  },
+  "q51": {
+    "answer_set_size": 0,
+    "per_constraint": {
+      "cracker": 1.0,
+      "protein_gt_70": 0.0
+    },
+    "precision_at_k": 0.0,
+    "normalized": null,
+    "returned": 5,
+    "filters": {}
+  },
+  "q47": {
+    "answer_set_size": 214,
+    "per_constraint": {
+      "snack": 1.0,
+      "cheese": 1.0
+    },
+    "precision_at_k": 1.0,
+    "normalized": 1.0,
+    "returned": 5,
+    "filters": {}
+  },
+  "q48": {
+    "answer_set_size": 49,
+    "per_constraint": {
+      "cereal": 0.4,
+      "chocolate": 0.8
+    },
+    "precision_at_k": 0.4,
+    "normalized": 0.4,
+    "returned": 5,
+    "filters": {}
+  },
+  "q49": {
+    "answer_set_size": 43,
+    "per_constraint": {
+      "soda": 0.6,
+      "sugars<=0.5": 0.8
+    },
+    "precision_at_k": 0.4,
+    "normalized": 0.4,
+    "returned": 5,
+    "filters": {}
+  },
+  "q50": {
+    "answer_set_size": 43,
+    "per_constraint": {
+      "soda": 0.4,
+      "sugars<=0.5": 0.8
+    },
+    "precision_at_k": 0.4,
+    "normalized": 0.4,
+    "returned": 5,
+    "filters": {}
+  }
+}

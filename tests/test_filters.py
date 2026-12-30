@@ -66,3 +66,8 @@ def test_caveats_allergen_flag_only():
 
 def test_caveats_none():
     assert caveats_for({"vegan": True}, []) == []
+
+def test_cereal_category_is_not_a_substring_match():
+    where, _ = to_sql(Filters(category="cereal"))
+    assert "en:breakfast-cereals" in where
+    assert "ILIKE '%cereal%'" not in where

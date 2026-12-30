@@ -123,5 +123,37 @@ Abstain 21/21, hedge 7/9, allergen 9/9, normal 10/12, total 47/51. Earlier round
 3. Safety-relevant text belongs in code, not in a prompt.
 4. A diagnosis is a guess until it is measured (I guessed max_tokens was too low; it was already 2000).
 
+
+## The "cereal" category definition
+
+**Symptom.** "cereal with less than 5 g sugar" returned bagels, pretzel sub buns and an oat drink.
+
+**Cause.** The `cereal` category was a substring match over all category text, so it matched
+`cereals-and-potatoes`, `cereal-grains`, `cereal-based-drinks` and more. Of the 513 products in
+`cereals-and-their-products`: 143 pasta, 73 bread, 54 seeds, 44 rice, 23 noodles, 22 plant drinks.
+Only 63 products carry `en:breakfast-cereals`.
+
+**Why my retrieval metric did not catch it.** The ground truth used the same predicate as the filter, so it
+scored the bagels as correct. I found it by reading the answers, not through the metric.
+
+**Decision.** Narrowing to `en:breakfast-cereals` alone would lose real cereals (Peace Cereal and Bear
+Naked carry only the broad tag). The rule is now: tagged breakfast-cereals, OR (in cereals-and-their-products
+AND the name says cereal, granola, muesli or oatmeal AND the name is not a bar, cookie, yogurt or parfait
+AND the category is not bread, pasta, beverage, noodles or rice). 150 products. I checked it with random
+samples of what it adds and of the tagged group. The same rule is used by the filter and by the golden set.
+
+**Result (all 50 questions, same ground truth for both).** Baseline vs filters: meaning 80% vs 97%,
+product lookup 96% vs 100%, tags/diets/negation 24% vs 91%, numeric limits 13% vs 94%,
+paraphrase/typo/Hebrew 55% vs 95%. 26 questions improved, 0 got worse.
+
+**Open.**
+- q48 "choclate cereal for breakfast" returns one non-chocolate cereal. My explanation (not verified):
+  the typo embeds worse and the smaller pool changed the ranking.
+- The other categories (snack, cracker, yogurt, chocolate, soda, plant-based-milk) use the same substring
+  rule and have not been checked.
+
+**Lesson.** When the filter and the ground truth share one definition, a wrong definition looks like a
+correct result. Definitions need to be checked against real data samples, not only against each other.
+
 ## Heads-up
 Instacart has no barcodes, so joining it to Open Food Facts needs name matching (decide in week 3).
