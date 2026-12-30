@@ -28,8 +28,13 @@ CEREAL = (
 
 SNACK = f"({cat('snack')} AND NOT ('en:cooking-helpers' = ANY(categories)))"
 
+CRACKER = (
+    rf"({cat('cracker')} AND ('en:crackers-appetizers' = ANY(categories) OR 'en:crackers' = ANY(categories) "
+    rf"OR (name ~* '\mcrackers?\M' AND NOT ('en:sweet-snacks' = ANY(categories)))))"
+)
 
-CATEGORY_SQL = {"cereal": CEREAL, "snack": SNACK}
+
+CATEGORY_SQL = {"cereal": CEREAL, "snack": SNACK, "cracker": CRACKER}
 
 
 def category_sql(word: str) -> str:
@@ -67,7 +72,7 @@ QUESTIONS = [
                      "chocolate": "(name ILIKE '%chocolate%' OR name ILIKE '%cocoa%'"
                                   " OR ingredients ILIKE '%chocolate%' OR ingredients ILIKE '%cocoa%')"}},
     {"id": "q03", "text": "child friendly crackers", "type": "constraints",
-     "constraints": {"cracker": cat("cracker"), "marketed_to_kids": KIDS}},
+     "constraints": {"cracker": CRACKER, "marketed_to_kids": KIDS}},
     {"id": "q04", "text": "soft drinks with zero sugar", "type": "constraints",
      "constraints": {"soda": cat("soda"), "sugars<=0.5": "(sugars_g <= 0.5)"}},
     {"id": "q05", "text": "high protein chocolate bar", "type": "constraints",
@@ -103,7 +108,7 @@ QUESTIONS = [
 
 # ---------------------------------------------------------------- extra questions (q14-q50)
 BY_ID = {q["id"]: q for q in QUESTIONS}
-SNACK, CEREAL, CRACKER, YOGURT = SNACK, CEREAL, cat("cracker"), cat("yogurt")
+SNACK, CEREAL, CRACKER, YOGURT = SNACK, CEREAL, CRACKER, cat("yogurt")
 CHOCOLATE, SODA, PLANT_MILK = cat("chocolate"), cat("soda"), cat("plant-based-milk")
 VEGAN = "(vegan_status = 'yes')"
 SUGAR_FREE = "(sugars_g <= 0.5)"

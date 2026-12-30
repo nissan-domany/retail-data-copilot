@@ -75,3 +75,7 @@ def test_cereal_category_is_not_a_substring_match():
 def test_snack_category_excludes_cooking_helpers():
     where, _ = to_sql(Filters(category="snack"))
     assert "en:cooking-helpers" in where
+
+def test_cracker_category_excludes_cookies_by_tag():
+    where, _ = to_sql(Filters(category="cracker"))
+    assert "en:crackers-appetizers" in where
