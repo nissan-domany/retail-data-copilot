@@ -39,24 +39,24 @@ In the 10K sample, 856 products (8.6%) are vegan with under 5 g sugar per 100 g,
 |---|---|---|
 | Meaning (words in name or category) | 7 | 80% |
 | Product lookup | 7 | 96% |
-| Tags, diets and negation | 9 | 24% |
+| Tags, diets and negation | 9 | 33% |
 | Numeric limits | 11 | 13% |
 | Paraphrase, typo and Hebrew variants | 4 | 55% |
 
 Comparisons: 5.5 of 6 entities retrieved. What it shows: vector search handles meaning and names but ignores numbers and negation ("peanut free" returned peanut butter; "cereal under 5 g sugar" returned 0 of 5 valid cereals). Information missing from the card cannot be retrieved. One query for a comparison can miss one side. A Hebrew question retrieved English products, so the multilingual embeddings work. 15 questions are held out as a test set. Run it with `uv run python scripts/run_eval.py`.
 
 ### Experiment 2: LLM-extracted filters
-An LLM turns the question into structured filters (numeric limits, diets, labels, category, package size) that are applied in SQL before the vector ranking. On the full set, tags and diets went from 24% to 91% and numeric limits from 13% to 94%. Filters cannot help comparisons or products that are not in the data, so a LangGraph agent with one search per product comes next. Requests that cannot be filtered (halal, "child friendly") are listed as unsupported and shown to the user.
+An LLM turns the question into structured filters (numeric limits, diets, labels, category, package size) that are applied in SQL before the vector ranking. On the full set, tags and diets went from 33% to 100% and numeric limits from 13% to 94%. Filters cannot help comparisons or products that are not in the data, so a LangGraph agent with one search per product comes next. Requests that cannot be filtered (halal, "child friendly") are listed as unsupported and shown to the user.
 
 | Question type | Vector search only | + LLM-extracted filters |
 |---|---|---|
 | Meaning (words in name or category) | 80% | 97% |
 | Product lookup | 96% | 100% |
-| Tags, diets and negation | 24% | 91% |
+| Tags, diets and negation | 33% | 100% |
 | Numeric limits | 13% | 94% |
 | Paraphrase, typo and Hebrew variants | 55% | 95% |
 
-26 questions improved, 0 got worse. Both columns are scored with the same ground truth. The `cereal` category was first a plain substring match that also matched pasta, bread and drinks; I rewrote it (150 products) and re-scored everything (see `DECISIONS.md`).
+26 questions improved, 0 got worse. Both columns are scored with the same ground truth. I audited the category definitions against the data and rewrote the ones that were wrong (`cereal`, `cracker`, `chocolate`; `snack` now excludes baking mixes). See `DECISIONS.md`.
 
 ### Answer-level evaluation (LLM as judge)
 
@@ -74,6 +74,7 @@ faithfulness, calibration and correct behavior. Share of runs passing all three 
 The biggest gains came from code changes, not prompt wording: plain-text cards with an explicit
 "allergens tagged" line, and safety caveats built in code. Small sample; the judge is an LLM and I
 checked its verdicts by hand. Details in `DECISIONS.md`.
+These answers were generated before the category audit and have not been re-run since.
 
 ## Limitations
 - Vector search ignores numeric constraints and negation (measured above).
@@ -82,12 +83,12 @@ checked its verdicts by hand. Details in `DECISIONS.md`.
 - The corpus is a random sample plus targeted additions, so scores describe this corpus, not all of Open Food Facts.
 - Nutrition is per 100 g only (no per-serving matching), and one question takes about 8-11 s on a CPU.
 - Allergen tags in Open Food Facts are incomplete, so "no allergen tagged" never means "allergen-free"; the app says so.
-- Answers vary between runs; evaluation repeats each question 3 times.
+- `yogurt`, `soda` and `plant-based-milk` use a plain substring match over category text (checked against the data and fine for now); canned coconut milk counts as plant-based milk.
 - Category filters other than `cereal` (snack, cracker, yogurt, chocolate, soda, plant-based milk) are plain substring matches over category text and have not been audited.
 - Typos still cost ranking quality (e.g. "choclate cereal" returns one non-chocolate cereal).
 
 ## Roadmap
-Done in week 2: golden set and scorer, LLM filter extraction, answer-level evaluation with an LLM judge. Next: audit the remaining category definitions, compare Sonnet and Haiku as the answering model, ~10 fresh test questions, then a LangGraph agent with SQL tools (one search per product for comparisons), an MCP server, tracing, and a fully local on-prem setup.
+Done in week 2: golden set and scorer, LLM filter extraction, answer-level evaluation with an LLM judge, category audit. Next: re-run the answer-level evaluation after the category changes, compare Sonnet and Haiku as the answering model, ~10 fresh test questions, then a LangGraph agent with SQL tools (one search per product for comparisons), an MCP server, tracing, and a fully local on-prem setup.
 
 ## Run locally
 1. `docker compose up -d --wait` (needs a `.env` with `POSTGRES_PASSWORD` and `ANTHROPIC_API_KEY`)
